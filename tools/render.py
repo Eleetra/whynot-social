@@ -37,10 +37,10 @@ CSS = font(500) + font(700) + font(800) + """
 .deal.sm{font-size:104px}
 .card{margin-top:52px;background:#fff;border:3px solid #CDEBDC;border-radius:28px;padding:30px 36px;font-size:44px;font-weight:700;line-height:1.3}
 .card b{display:block;font-size:26px;color:#0A7F55;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
-.meta{margin-top:34px;font-size:36px;font-weight:500;line-height:1.45;color:#2E5E4E}
+.when{margin-top:34px;font-size:44px;font-weight:800;color:#0B3D2E}.meta{margin-top:14px;font-size:36px;font-weight:500;line-height:1.45;color:#2E5E4E}
 .tc{position:absolute;bottom:72px;left:84px;right:84px;display:flex;justify-content:space-between;font-size:28px;font-weight:700;color:#2E5E4E}
 .close .hook{font-size:96px}.url{margin-top:48px;background:#fff;color:#0A7F55;font-weight:800;font-size:56px;padding:22px 40px;border-radius:24px;align-self:flex-start}
-.row{display:flex;gap:28px;align-items:center;padding:34px 0;border-top:2px solid rgba(255,255,255,.18)}
+.row{display:flex;gap:28px;align-items:center;padding:28px 0;border-top:2px solid rgba(255,255,255,.18)}
 .row .p{font-weight:800;font-size:48px;line-height:1.1}.row .q{font-size:32px;font-weight:500;color:#D1FAE5;margin-top:8px;line-height:1.35}
 .row .v{margin-left:auto;font-weight:800;font-size:60px;color:#A7F3D0;white-space:nowrap;text-align:right}
 """
@@ -52,16 +52,17 @@ slides.append(page(f'<div class="s g"><div class="big">{LOGO.format(s=720, bg="n
                    f'<div class="swipe">Swipe for {n} offers &rarr;</div></div><div class="kick" style="margin-top:0">{e(post.get("kicker","Before you pay, why not check?"))}</div></div>'))
 for i, o in enumerate(offers, 1):
     sm = " sm" if len(o["deal"]) > 9 else ""
-    meta = " · ".join(x for x in [o.get("valid"), o.get("print")] if x)
+    meta = o.get("print", "")
     slides.append(page(f'<div class="s l">{brand()}<div class="mid"><div class="num">{i:02d} / {n:02d}</div><div class="shop">{e(o["shop"])}</div>'
                        f'<div class="deal{sm}">{e(o["deal"])}</div><div class="card"><b>Pay with</b>{e(o["card"])}</div>'
-                       f'<div class="meta">{e(meta)}</div></div><div class="tc"><span>T&amp;Cs apply</span><span>whynot.lk</span></div></div>'))
+                       f'<div class="when">{e(o.get("valid",""))}</div><div class="meta">{e(meta)}</div></div><div class="tc"><span>T&amp;Cs apply</span><span>whynot.lk</span></div></div>'))
 slides.append(page(f'<div class="s d close"><div class="big">{LOGO.format(s=720, bg="none", fg="#FFFFFF")}</div>{brand(True)}<div class="hook" style="margin-top:auto">Before you pay,<br>why not check?</div>'
                    f'<div class="url">whynot.lk</div><div class="swipe">Every bank card offer and shop deal in Sri Lanka, free.</div></div>'))
-rows = "".join(f'<div class="row"><div><div class="p">{e(o["shop"])}</div><div class="q">{e(o["card"])}{" · " + e(o["valid"]) if o.get("valid") else ""}</div></div>'
+rows = "".join(f'<div class="row"><div><div class="p">{e(o.get("title") or o["shop"])}</div><div class="q">{e(" · ".join(x for x in [None if o.get("title") else o["card"], o.get("valid")] if x))}</div></div>'
                f'<div class="v">{e(o["deal"])}</div></div>' for o in offers)
-summary = page(f'<div class="s g">{brand(True)}<div class="mid"><div class="hook" style="font-size:92px;margin:0 0 44px">{e(post["hook"])}</div>{rows}</div>'
-               f'<div class="tc" style="color:#D1FAE5"><span>T&amp;Cs apply</span><span>Before you pay, why not check?</span></div></div>')
+hs = 92 if len(post["hook"]) < 28 and n <= 3 else 72
+summary = page(f'<div class="s g">{brand(True)}<div class="mid"><div class="hook" style="font-size:{hs}px;margin:0 0 36px">{e(post["hook"])}</div>{rows}</div>'
+               f'<div class="tc" style="position:static;margin-top:24px;color:#D1FAE5"><span>T&amp;Cs apply</span><span>Before you pay, why not check?</span></div></div>')
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
