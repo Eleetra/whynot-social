@@ -61,10 +61,11 @@ html,body{background:#111;overflow:hidden}
   <!-- S4 end -->
   <div id="flood2"></div>
   <div class="L" id="s4">
-    <div class="abs c" id="lg" style="top:470px"></div>
-    <div class="abs c" id="e1" style="top:720px;font-size:84px;font-weight:800;color:#fff;line-height:1.12;white-space:normal;padding:0 80px"></div>
-    <div class="abs c" id="e2" style="top:1060px"><span id="url" style="display:inline-block;background:#fff;color:#0A7F55;font-weight:800;font-size:76px;padding:22px 56px;border-radius:30px">whynot.lk</span></div>
-    <div class="abs c" id="e3" style="top:1250px;font-size:40px;font-weight:700;color:#A7F3D0"></div>
+    <div class="abs c" id="lg" style="top:380px"></div>
+    <div class="abs c" id="e1" style="top:590px;font-size:76px;font-weight:800;color:#fff;line-height:1.12;white-space:normal;padding:0 80px"></div>
+    <div class="abs c" id="tg" style="top:860px;font-size:56px;font-weight:800;color:#A7F3D0">Before you pay, why not check?</div>
+    <div class="abs c" id="e2" style="top:990px"><span id="url" style="display:inline-block;background:#fff;color:#0A7F55;font-weight:800;font-size:76px;padding:22px 56px;border-radius:30px">whynot.lk</span></div>
+    <div class="abs c" id="e3" style="top:1200px;font-size:40px;font-weight:700;color:#D1FAE5;line-height:1.4"></div>
   </div>
 </div>
 <div id="ui"></div>
@@ -113,25 +114,34 @@ const ccard = it => {
 };
 const tag = b => { const k = BANKS[b]; return k ? `<span class="btag" style="background:${k[1]}">${k[0]}</span>` : ''; };
 // build DOM from data
+if (DATA.tc) document.getElementById('tc').textContent = DATA.tc;
 $('h1').textContent = DATA.hook.top;
-const ex = DATA.hook.example || {lines:[['Item 1',2600],['Item 2',850],['Item 3',550]], pct:25};
+const ex = Object.assign({lines:[], pct:0}, DATA.hook.example || {});
 const fmt = v => 'Rs ' + Math.round(v).toLocaleString('en-US');
 const tot = ex.lines.reduce((a,l)=>a+l[1],0), cap = ex.maxDiscount || Infinity, saved = Math.min(tot*ex.pct/100, cap);
 $('rlines').innerHTML = ex.lines.map(l=>`<div style="display:flex;justify-content:space-between;font-size:36px;font-weight:600;color:#2E5E4E;margin-bottom:14px"><span>${l[0]}</span><span>${fmt(l[1])}</span></div>`).join('');
 $('rtot').innerHTML = `${fmt(tot)}<i id="rstrike" style="position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:#E5484D;border-radius:3px;transform-origin:left"></i>`;
 $('rnew').textContent = fmt(tot - saved);
+if (!ex.lines.length) {
+  $('rlines').innerHTML = '<div class="rline" style="width:85%"></div><div class="rline" style="width:62%"></div><div class="rline" style="width:74%"></div>';
+  $('rtot').innerHTML = `<span style="display:inline-block;width:220px;height:30px;border-radius:15px;background:#0B3D2E"></span><i id="rstrike" style="position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:#E5484D;border-radius:3px;transform-origin:left"></i>`;
+  $('rsave').firstChild.textContent = ex.saveLabel || 'Any card or cash';
+  $('rnew').textContent = ex.saveValue || '';
+}
+$('rc').firstElementChild.textContent = ex.lines.length ? 'EXAMPLE BILL' : 'YOUR BILL';
 const bc = DATA.hook.color || '#0B3D2E';
 $('h2').innerHTML = `<span style="display:inline-block;background:${bc};color:#fff;font-size:${DATA.hook.big.length>14?104:132}px;font-weight:800;letter-spacing:-2px;padding:18px 54px 26px;border-radius:40px;line-height:1">${DATA.hook.big}</span>`;
 $('ic').innerHTML = ICONS[DATA.icon] ? ICONS[DATA.icon](bc) : ''; $('stamp').textContent = DATA.hook.stamp || 'FULL PRICE';
 $('b1').textContent = DATA.bridge.big; $('b2').textContent = DATA.bridge.small;
 $('b3').innerHTML = `<span style="background:#A7F3D0;padding:18px 44px;border-radius:44px">${DATA.bridge.cta}</span>`;
 $('lg').innerHTML = `<div style="display:inline-flex;align-items:center;gap:28px">${LOGO(130,'#fff','#0A7F55')}<span style="font-size:84px;font-weight:800;color:#fff">WhyNot.lk</span></div>`;
-$('e1').textContent = DATA.end.line; $('e3').textContent = DATA.end.kicker || '';
+$('e1').textContent = DATA.end.line; $('e3').innerHTML = (DATA.end.kicker || 'Every bank card offer and shop deal\nin Sri Lanka, in one place.').replace(/\n/g,'<br>');
 const gap = 14, pw = (960 - gap*(n-1)) / n;
 $('strip').innerHTML = DATA.items.map((it,i)=>`<div class="pill" id="p${i}" style="left:${i*(pw+gap)}px;width:${pw}px;top:0;font-size:${pw<120?30:34}px">${it.tab}</div>`).join('');
 $('items').innerHTML = DATA.items.map((it,i)=>`<div class="L" id="it${i}">
   <div class="abs" style="left:90px;top:430px;font-size:${it.title.length>12?92:118}px;font-weight:800;color:#0B3D2E;letter-spacing:-2px">${it.title}</div>
-  <div class="abs" style="left:84px;top:575px;font-size:${it.deal.length>5?200:290}px;font-weight:800;color:#0A7F55;letter-spacing:-10px;line-height:1">${it.deal}<span style="font-size:96px;letter-spacing:0;margin-left:20px">${it.unit ?? 'OFF'}</span></div>
+  ${it.pre?`<div class="abs" style="left:92px;top:582px;font-size:40px;font-weight:800;color:#0A7F55;letter-spacing:3px">${it.pre}</div>`:''}
+  <div class="abs" style="left:84px;top:${it.pre?622:575}px;font-size:${(it.deal.length+(it.unit??'OFF').length)>8?190:it.deal.length>5?200:(it.pre?260:290)}px;font-weight:800;color:#0A7F55;letter-spacing:-8px;line-height:1">${it.deal}<span style="font-size:${(it.unit??'OFF').length>4?72:96}px;letter-spacing:0;margin-left:20px">${it.unit ?? 'OFF'}</span></div>
   <div class="paylbl">PAY WITH</div>${ccard(it)}
   <div class="abs" style="left:90px;top:1320px;font-size:48px;font-weight:800;color:#0B3D2E">${it.note}</div>
   ${it.extra?`<div class="abs" style="left:90px;top:1395px;font-size:38px;font-weight:600;color:#2E5E4E">${it.extra}</div>`:''}
@@ -204,6 +214,7 @@ window.seek = function(t) {
     $('e1').style.transform = `translateY(${(1-b)*60}px)`; $('e1').style.opacity = clamp(b*1.5);
     $('e2').style.transform = `scale(${lerp(1.8,1,c)})`; $('e2').style.opacity = clamp(c*2);
     $('e3').style.opacity = clamp(d);
+    const g = spring(t-(T4+0.65), 16, .8); $('tg').style.transform = `translateY(${(1-g)*40}px)`; $('tg').style.opacity = clamp(g*1.5);
   }
 };
 
