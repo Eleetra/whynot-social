@@ -36,7 +36,8 @@ html,body{background:#111;overflow:hidden}
     <div class="abs c" id="ic" style="top:120px"></div>
     <div class="abs c" id="h1" style="top:300px;font-size:70px;font-weight:700;color:#0B3D2E"></div>
     <div class="abs c" id="h2" style="top:420px;line-height:1"></div>
-    <div class="receipt" id="rc" style="top:740px;height:auto">
+    <div class="abs c" id="h3" style="top:625px;font-size:56px;font-weight:800;color:#0B3D2E"></div>
+    <div class="receipt" id="rc" style="top:760px;height:auto">
       <div style="font-size:30px;font-weight:800;letter-spacing:3px;margin-bottom:34px;color:#7A9C8E">EXAMPLE BILL</div>
       <div id="rlines"></div>
       <div style="height:3px;background:#E3EFE8;margin:22px 0 20px"></div>
@@ -132,7 +133,8 @@ if (!ex.lines.length) {
 $('rc').firstElementChild.textContent = ex.lines.length ? 'EXAMPLE BILL' : 'YOUR BILL';
 const bc = DATA.hook.color || '#0B3D2E';
 $('h2').innerHTML = `<span style="display:inline-block;background:${bc};color:#fff;font-size:${DATA.hook.big.length>18?88:DATA.hook.big.length>14?104:132}px;font-weight:800;letter-spacing:-2px;padding:18px 54px 26px;border-radius:40px;line-height:1">${DATA.hook.big}</span>`;
-$('ic').innerHTML = ICONS[DATA.icon] ? ICONS[DATA.icon](bc) : ''; $('stamp').textContent = DATA.hook.stamp || 'FULL PRICE';
+$('ic').innerHTML = ICONS[DATA.icon] ? ICONS[DATA.icon](bc) : '';
+$('h3').textContent = DATA.hook.sub || ''; $('stamp').textContent = DATA.hook.stamp || 'FULL PRICE';
 $('b1').textContent = DATA.bridge.big; $('b2').textContent = DATA.bridge.small;
 if (DATA.bridge.small.length > 26) $('b2').style.fontSize = '58px';
 if (DATA.bridge.big.length > 12) $('b1').style.fontSize = '120px';
@@ -160,6 +162,7 @@ window.seek = function(t) {
     const ic = spring(t - 0.05, 16, .55); $('ic').style.transform = `scale(${ic}) rotate(${(1-ic)*-30}deg)`;
     $('h1').style.transform = `translateY(${(1-a)*60}px)`; $('h1').style.opacity = clamp(a*1.4);
     $('h2').style.transform = `scale(${lerp(1.6,1,b)})`; $('h2').style.opacity = clamp(b*2);
+    const c3 = spring(t - 0.5, 16, .8); $('h3').style.transform = `translateY(${(1-c3)*40}px)`; $('h3').style.opacity = clamp(c3*1.5);
     $('rc').style.transform = `translateY(${(1-r)*500}px) rotate(${lerp(6,-2,r)}deg)`;
     const sv = spring(t - 1.75, 16, .6);
     $('rstrike').style.transform = `scaleX(${ease(seg(t,1.6,1.8))})`;
