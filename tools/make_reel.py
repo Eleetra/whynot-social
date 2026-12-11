@@ -25,9 +25,9 @@ build = out.with_suffix(".build.html")
 build.write_text(html)
 
 n, item = len(data["items"]), data.get("itemSeconds", 2.2)
-t3, t4 = 3.5, 3.5 + n * item
+t3 = 4.2; t4 = t3 + n * item
 if "--stills" in sys.argv:
-    times = [0.6, 1.3, 2.9] + [round(t3 + i * item + 0.6, 2) for i in range(n)] + [round(t4 + 1.8, 2)]
+    times = [1.3, 2.4, 3.6] + [round(t3 + i * item + 0.6, 2) for i in range(n)] + [round(t4 + 1.8, 2)]
     cmd = ["node", str(here / "render-video.mjs"), str(build), str(out.with_suffix(".png")), "--stills", ",".join(map(str, times))]
 else:
     cmd = ["node", str(here / "render-video.mjs"), str(build), str(out), "30", "1", "2"]

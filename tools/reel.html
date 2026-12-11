@@ -36,10 +36,12 @@ html,body{background:#111;overflow:hidden}
     <div class="abs c" id="ic" style="top:120px"></div>
     <div class="abs c" id="h1" style="top:300px;font-size:70px;font-weight:700;color:#0B3D2E"></div>
     <div class="abs c" id="h2" style="top:420px;line-height:1"></div>
-    <div class="receipt" id="rc" style="top:760px">
-      <div style="font-size:34px;font-weight:800;letter-spacing:3px;margin-bottom:40px;color:#7A9C8E">YOUR BILL</div>
-      <div class="rline" style="width:85%"></div><div class="rline" style="width:62%"></div><div class="rline" style="width:74%"></div>
-      <div style="display:flex;justify-content:space-between;margin-top:46px;font-size:46px;font-weight:800"><span>TOTAL</span><span id="pricebar" style="width:220px;height:30px;border-radius:15px;background:#0B3D2E;margin-top:14px"></span></div>
+    <div class="receipt" id="rc" style="top:740px;height:auto">
+      <div style="font-size:30px;font-weight:800;letter-spacing:3px;margin-bottom:34px;color:#7A9C8E">EXAMPLE BILL</div>
+      <div id="rlines"></div>
+      <div style="height:3px;background:#E3EFE8;margin:22px 0 20px"></div>
+      <div style="display:flex;justify-content:space-between;font-size:48px;font-weight:800"><span>TOTAL</span><span id="rtot" style="position:relative"></span></div>
+      <div id="rsave" style="margin-top:24px;background:#0A7F55;color:#fff;border-radius:20px;padding:18px 26px;display:flex;justify-content:space-between;font-size:38px;font-weight:800"><span>With the right card</span><span id="rnew"></span></div>
     </div>
     <div class="stamp" id="stamp"></div>
   </div>
@@ -54,7 +56,7 @@ html,body{background:#111;overflow:hidden}
   <div class="L" id="s3">
     <div id="strip" class="abs" style="top:250px;left:60px;right:60px;height:84px"></div>
     <div id="items"></div>
-    <div class="abs" id="tc" style="left:90px;top:1480px;font-size:30px;font-weight:700;color:#5C7F71">T&amp;Cs apply · confirm with your bank</div>
+    <div class="abs c" id="tc" style="top:1800px;font-size:30px;font-weight:700;color:#5C7F71">T&amp;Cs apply · confirm with your bank</div>
   </div>
   <!-- S4 end -->
   <div id="flood2"></div>
@@ -81,7 +83,7 @@ html,body{background:#111;overflow:hidden}
    T4       end card: deep green flood, logo spring, line, url pill, kicker | impact + chime
 */
 const DATA = /*__DATA__*/{"hook":{"top":"Paying full price at","big":"Burger King?","stamp":"FULL PRICE"},"bridge":{"big":"Up to 25% off","small":"with the right card.","cta":"Here's which day ↓"},"items":[{"tab":"MON","title":"Monday","deal":"20%","card":"People's Bank Credit","note":"Every Monday until 28 Dec"}],"end":{"line":"Save this for your next Burger King run","kicker":"Every card offer in Sri Lanka, free."}};
-const ITEM = DATA.itemSeconds || 2.2, T3 = 3.5, n = DATA.items.length, T4 = T3 + n * ITEM, DUR = T4 + 3.0;
+const ITEM = DATA.itemSeconds || 2.2, B = 0.7, T3 = 3.5 + B, n = DATA.items.length, T4 = T3 + n * ITEM, DUR = T4 + 3.0;
 window.VIDEO = {w:1080, h:1920, duration: +DUR.toFixed(3)};
 
 function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w*t)*(1+w*t); const wd = w*Math.sqrt(1-z*z); return 1 - Math.exp(-z*w*t)*(Math.cos(wd*t) + (z*w/wd)*Math.sin(wd*t)); }
@@ -112,6 +114,12 @@ const ccard = it => {
 const tag = b => { const k = BANKS[b]; return k ? `<span class="btag" style="background:${k[1]}">${k[0]}</span>` : ''; };
 // build DOM from data
 $('h1').textContent = DATA.hook.top;
+const ex = DATA.hook.example || {lines:[['Item 1',2600],['Item 2',850],['Item 3',550]], pct:25};
+const fmt = v => 'Rs ' + Math.round(v).toLocaleString('en-US');
+const tot = ex.lines.reduce((a,l)=>a+l[1],0), cap = ex.maxDiscount || Infinity, saved = Math.min(tot*ex.pct/100, cap);
+$('rlines').innerHTML = ex.lines.map(l=>`<div style="display:flex;justify-content:space-between;font-size:36px;font-weight:600;color:#2E5E4E;margin-bottom:14px"><span>${l[0]}</span><span>${fmt(l[1])}</span></div>`).join('');
+$('rtot').innerHTML = `${fmt(tot)}<i id="rstrike" style="position:absolute;left:-6px;right:-6px;top:52%;height:6px;background:#E5484D;border-radius:3px;transform-origin:left"></i>`;
+$('rnew').textContent = fmt(tot - saved);
 const bc = DATA.hook.color || '#0B3D2E';
 $('h2').innerHTML = `<span style="display:inline-block;background:${bc};color:#fff;font-size:${DATA.hook.big.length>14?104:132}px;font-weight:800;letter-spacing:-2px;padding:18px 54px 26px;border-radius:40px;line-height:1">${DATA.hook.big}</span>`;
 $('ic').innerHTML = ICONS[DATA.icon] ? ICONS[DATA.icon](bc) : ''; $('stamp').textContent = DATA.hook.stamp || 'FULL PRICE';
@@ -132,7 +140,7 @@ $('items').innerHTML = DATA.items.map((it,i)=>`<div class="L" id="it${i}">
 window.seek = function(t) {
   t = clamp(t, 0, DUR - 1e-4);
   // S1
-  const s1on = t < 2.6;
+  const s1on = t < 2.6 + B;
   $('s1').style.display = s1on ? '' : 'none';
   if (s1on) {
     const a = spring(t - 0.0, 16, .8), b = spring(t - 0.25, 18, .62), r = spring(t - 0.5, 14, .78), st = spring(t - 1.0, 24, .55);
@@ -140,33 +148,35 @@ window.seek = function(t) {
     $('h1').style.transform = `translateY(${(1-a)*60}px)`; $('h1').style.opacity = clamp(a*1.4);
     $('h2').style.transform = `scale(${lerp(1.6,1,b)})`; $('h2').style.opacity = clamp(b*2);
     $('rc').style.transform = `translateY(${(1-r)*500}px) rotate(${lerp(6,-2,r)}deg)`;
-    $('rc').style.opacity = t > 1.5 ? lerp(1, .55, seg(t,1.5,1.9)) : 1;
+    const sv = spring(t - 1.75, 16, .6);
+    $('rstrike').style.transform = `scaleX(${ease(seg(t,1.6,1.8))})`;
+    $('rsave').style.transform = `scale(${lerp(.6,1,sv)})`; $('rsave').style.opacity = clamp(sv*2);
     const shake = t > 1.0 && t < 1.35 ? Math.sin(t*90)*10*(1-seg(t,1,1.35)) : 0;
-    $('stamp').style.transform = `translate(-50%,-50%) translate(${shake}px,${140}px) rotate(-10deg) scale(${lerp(3,1,st)})`;
-    $('stamp').style.opacity = t < 1.0 ? 0 : clamp(st*3);
+    $('stamp').style.transform = `translate(-50%,-50%) translate(${shake}px,${150}px) rotate(-10deg) scale(${lerp(3,1,st)*(t>1.55?lerp(1,.82,ease(seg(t,1.55,1.8))):1)})`;
+    $('stamp').style.opacity = t < 1.0 ? 0 : clamp(st*3) * (t > 1.55 ? lerp(1,.0,ease(seg(t,1.55,1.8))) : 1);
   }
   // flood 1 (2.0) and S2
-  const f1 = ease(seg(t, 1.95, 2.3));
-  $('flood').style.height = (t < 3.5 ? f1*1920 : 1920) + 'px';
-  $('flood').style.display = t < 3.9 ? '' : 'none';
-  const s2on = t >= 2.0 && t < 3.75;
+  const f1 = ease(seg(t, 1.95 + B, 2.3 + B));
+  $('flood').style.height = (t < T3 ? f1*1920 : 1920) + 'px';
+  $('flood').style.display = t < T3 + 0.4 ? '' : 'none';
+  const s2on = t >= 2.0 + B && t < 3.75 + B;
   $('s2').style.display = s2on ? '' : 'none';
   if (s2on) {
-    const a = spring(t-2.15, 18, .6), b = spring(t-2.4, 16, .8), c = spring(t-2.85, 20, .55);
+    const a = spring(t-2.15-B, 18, .6), b = spring(t-2.4-B, 16, .8), c = spring(t-2.85-B, 20, .55);
     $('b1').style.transform = `scale(${lerp(2.2,1,a)})`; $('b1').style.opacity = clamp(a*2);
     $('b2').style.transform = `translateY(${(1-b)*50}px)`; $('b2').style.opacity = clamp(b*1.5);
     $('b3').style.transform = `translateY(${(1-c)*-120}px)`; $('b3').style.opacity = clamp(c*2);
   }
   // transition to S3: cream comes back as a circle wipe from the CTA
-  const f2 = ease(seg(t, 3.35, 3.75));
-  const s3on = t >= 3.35 && t < T4 + 0.5;
+  const f2 = ease(seg(t, 3.35 + B, 3.75 + B));
+  const s3on = t >= 3.35 + B && t < T4 + 0.5;
   $('s3').style.display = s3on ? '' : 'none';
   if (s3on) {
-    $('s3').style.clipPath = t < 3.75 ? `circle(${f2*1500}px at 540px 1100px)` : 'none';
+    $('s3').style.clipPath = t < 3.75 + B ? `circle(${f2*1500}px at 540px 1100px)` : 'none';
     $('s3').style.background = '#F4FBF7';
     const k = Math.min(n-1, Math.floor((t - T3) / ITEM));
     DATA.items.forEach((it,i)=>{
-      const p = $('p'+i), sp = spring(t - (3.45 + i*0.05), 18, .7);
+      const p = $('p'+i), sp = spring(t - (3.45 + B + i*0.05), 18, .7);
       const on = t >= T3 && i === k;
       p.style.transform = `translateY(${(1-sp)*-160}px) scale(${on ? lerp(1,1.08,spring(t-(T3+i*ITEM),22,.5)) : 1})`;
       p.style.background = on ? '#0A7F55' : (t >= T3 && i < k ? '#CDEBDC' : '#fff');
@@ -219,9 +229,9 @@ window.buildAudio = async function(ctx) {
   }
   impact(0.25, 0.7); tone(0.5, 1200, 0.08, 0.15, 'square');
   impact(1.0, 1.1); noise(1.0, 0.4, 0.3, 3000);
-  whoosh(1.7, 0.5, 0.4);
-  tone(2.15, 880, 0.12, 0.18, 'triangle'); tone(2.85, 1320, 0.12, 0.18, 'triangle');
-  whoosh(3.15, 0.45, 0.35);
+  whoosh(1.7 + B, 0.5, 0.4); tone(1.75, 1046.5, 0.5, 0.2); tone(1.83, 1318.5, 0.6, 0.16);
+  tone(2.15 + B, 880, 0.12, 0.18, 'triangle'); tone(2.85 + B, 1320, 0.12, 0.18, 'triangle');
+  whoosh(3.15 + B, 0.45, 0.35);
   for (let i = 0; i < n; i++) { const t = T3 + i*ITEM; whoosh(t - 0.18, 0.3, 0.22); tone(t, 660 + (i%3)*110, 0.1, 0.2, 'triangle'); }
   // riser into end card
   const rs = T4 - 0.9, s = ctx.createBufferSource(); s.buffer = noiseBuf; const fl = ctx.createBiquadFilter(); fl.type='bandpass'; fl.frequency.setValueAtTime(300, rs); fl.frequency.exponentialRampToValueAtTime(6000, T4); const g = ctx.createGain(); g.gain.setValueAtTime(0.001, rs); g.gain.exponentialRampToValueAtTime(0.35, T4); g.gain.exponentialRampToValueAtTime(0.001, T4+0.05); s.connect(fl).connect(g).connect(master); s.start(rs); s.stop(T4+0.1);
