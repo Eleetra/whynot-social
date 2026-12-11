@@ -14,6 +14,14 @@ html,body{background:#111;overflow:hidden}
 .rline{height:22px;border-radius:11px;background:#E3EFE8;margin-bottom:28px}
 .stamp{position:absolute;left:50%;top:50%;white-space:nowrap;font-weight:800;font-size:112px;color:#E5484D;border:12px solid #E5484D;border-radius:24px;padding:6px 40px;letter-spacing:2px}
 .btag{display:inline-flex;align-items:center;justify-content:center;height:72px;padding:0 22px;border-radius:18px;color:#fff;font-size:34px;font-weight:800;letter-spacing:1px;margin-right:22px;vertical-align:middle}
+.ccard{position:absolute;left:90px;top:930px;width:560px;height:353px;border-radius:30px;color:#fff;overflow:hidden;box-shadow:0 24px 48px rgba(11,61,46,.18)}
+.ccard .shine{position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.10)}
+.ccard .chip{position:absolute;left:44px;top:110px;width:78px;height:58px;border-radius:12px;background:#F3D98B}
+.ccard .chip:after{content:'';position:absolute;left:12px;right:12px;top:28px;height:3px;background:rgba(0,0,0,.18)}
+.ccard .bn{position:absolute;left:44px;bottom:80px;font-weight:800;white-space:nowrap}
+.ccard .ty{position:absolute;left:44px;bottom:34px;font-size:28px;font-weight:700;letter-spacing:3px;opacity:.85}
+.ccard .dots{position:absolute;left:44px;top:200px;font-size:34px;font-weight:700;letter-spacing:6px;opacity:.7}
+.paylbl{position:absolute;left:90px;top:880px;font-size:30px;font-weight:800;letter-spacing:3px;color:#0A7F55}
 .pill{position:absolute;height:84px;border-radius:42px;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center;letter-spacing:1px}
 .cardbox{position:absolute;left:90px;right:90px;background:#fff;border:4px solid #CDEBDC;border-radius:36px;padding:34px 44px}
 .cardbox b{display:block;font-size:30px;letter-spacing:2px;color:#0A7F55;font-weight:800;margin-bottom:8px}
@@ -25,10 +33,10 @@ html,body{background:#111;overflow:hidden}
 <div id="stage">
   <!-- S1 hook -->
   <div class="L" id="s1">
-    <div class="abs c" id="ic" style="top:150px"></div>
-    <div class="abs c" id="h1" style="top:330px;font-size:70px;font-weight:700;color:#0B3D2E"></div>
-    <div class="abs c" id="h2" style="top:420px"></div>
-    <div class="receipt" id="rc" style="top:720px">
+    <div class="abs c" id="ic" style="top:120px"></div>
+    <div class="abs c" id="h1" style="top:300px;font-size:70px;font-weight:700;color:#0B3D2E"></div>
+    <div class="abs c" id="h2" style="top:420px;line-height:1"></div>
+    <div class="receipt" id="rc" style="top:760px">
       <div style="font-size:34px;font-weight:800;letter-spacing:3px;margin-bottom:40px;color:#7A9C8E">YOUR BILL</div>
       <div class="rline" style="width:85%"></div><div class="rline" style="width:62%"></div><div class="rline" style="width:74%"></div>
       <div style="display:flex;justify-content:space-between;margin-top:46px;font-size:46px;font-weight:800"><span>TOTAL</span><span id="pricebar" style="width:220px;height:30px;border-radius:15px;background:#0B3D2E;margin-top:14px"></span></div>
@@ -46,7 +54,7 @@ html,body{background:#111;overflow:hidden}
   <div class="L" id="s3">
     <div id="strip" class="abs" style="top:250px;left:60px;right:60px;height:84px"></div>
     <div id="items"></div>
-    <div class="abs" id="tc" style="left:90px;top:1500px;font-size:30px;font-weight:700;color:#5C7F71">T&amp;Cs apply · confirm with your bank</div>
+    <div class="abs" id="tc" style="left:90px;top:1480px;font-size:30px;font-weight:700;color:#5C7F71">T&amp;Cs apply · confirm with your bank</div>
   </div>
   <!-- S4 end -->
   <div id="flood2"></div>
@@ -92,11 +100,20 @@ const ICONS = {
   bag: c => `<svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${c}"/><rect x="26" y="38" width="48" height="38" rx="6" fill="#fff"/><path d="M38 40v-6a12 12 0 0124 0v6" fill="none" stroke="#fff" stroke-width="6"/></svg>`
 };
 const BANKS = { hnb:['HNB','#E0A100'], dfcc:['DFCC','#C62839'], combank:['ComBank','#1F5AA6'], sampath:['Sampath','#E8641B'], peoples:["People's",'#8E2043'], ntb:['NTB','#5B2C83'], amex:['Amex','#2671B9'], seylan:['Seylan','#B5135A'], ndb:['NDB','#D81F2A'], boc:['BOC','#C9960C'], nsb:['NSB','#1C7C54'], panasia:['Pan Asia','#0E6E8C'], union:['Union','#E03C31'], amana:['Amana','#2E8B57'], cash:['Any card','#0A7F55'] };
+const ccard = it => {
+  const k = BANKS[it.bank], col = k ? k[1] : '#0B3D2E';
+  const m = it.card.match(/^(.*?)\s+((?:Visa |Mastercard |Amex )?(?:Credit|Debit)(?: & Debit| or Debit)?)$/i);
+  const name = m ? m[1] : it.card, type = m ? m[2] : (it.cardType || '');
+  const fs = name.length > 18 ? 40 : name.length > 13 ? 48 : 58;
+  return `<div class="ccard" style="background:${col}"><div class="shine"></div><div class="chip"></div>
+    <svg style="position:absolute;right:44px;top:112px" width="44" height="54" viewBox="0 0 44 54"><path d="M6 10c8 9 8 25 0 34M18 4c12 13 12 33 0 46M30 0c15 16 15 38 0 54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>
+    <div class="bn" style="font-size:${fs}px">${name}</div><div class="ty">${type.toUpperCase()}</div></div>`;
+};
 const tag = b => { const k = BANKS[b]; return k ? `<span class="btag" style="background:${k[1]}">${k[0]}</span>` : ''; };
 // build DOM from data
 $('h1').textContent = DATA.hook.top;
 const bc = DATA.hook.color || '#0B3D2E';
-$('h2').innerHTML = `<span style="display:inline-block;background:${bc};color:#fff;font-size:${DATA.hook.big.length>14?104:132}px;font-weight:800;letter-spacing:-2px;padding:10px 54px 22px;border-radius:40px">${DATA.hook.big}</span>`;
+$('h2').innerHTML = `<span style="display:inline-block;background:${bc};color:#fff;font-size:${DATA.hook.big.length>14?104:132}px;font-weight:800;letter-spacing:-2px;padding:18px 54px 26px;border-radius:40px;line-height:1">${DATA.hook.big}</span>`;
 $('ic').innerHTML = ICONS[DATA.icon] ? ICONS[DATA.icon](bc) : ''; $('stamp').textContent = DATA.hook.stamp || 'FULL PRICE';
 $('b1').textContent = DATA.bridge.big; $('b2').textContent = DATA.bridge.small;
 $('b3').innerHTML = `<span style="background:#A7F3D0;padding:18px 44px;border-radius:44px">${DATA.bridge.cta}</span>`;
@@ -107,9 +124,9 @@ $('strip').innerHTML = DATA.items.map((it,i)=>`<div class="pill" id="p${i}" styl
 $('items').innerHTML = DATA.items.map((it,i)=>`<div class="L" id="it${i}">
   <div class="abs" style="left:90px;top:430px;font-size:${it.title.length>12?92:118}px;font-weight:800;color:#0B3D2E;letter-spacing:-2px">${it.title}</div>
   <div class="abs" style="left:84px;top:575px;font-size:${it.deal.length>5?200:290}px;font-weight:800;color:#0A7F55;letter-spacing:-10px;line-height:1">${it.deal}<span style="font-size:96px;letter-spacing:0;margin-left:20px">${it.unit ?? 'OFF'}</span></div>
-  <div class="cardbox" style="top:960px"><b>PAY WITH</b><div style="display:flex;align-items:center">${tag(it.bank)}<span style="font-size:${it.bank?(it.card.length>22?40:it.card.length>16?46:54):(it.card.length>26?46:58)}px">${it.card}</span></div></div>
-  <div class="abs" style="left:90px;top:1200px;font-size:48px;font-weight:800;color:#0B3D2E">${it.note}</div>
-  ${it.extra?`<div class="abs" style="left:90px;top:1280px;font-size:38px;font-weight:600;color:#2E5E4E">${it.extra}</div>`:''}
+  <div class="paylbl">PAY WITH</div>${ccard(it)}
+  <div class="abs" style="left:90px;top:1320px;font-size:48px;font-weight:800;color:#0B3D2E">${it.note}</div>
+  ${it.extra?`<div class="abs" style="left:90px;top:1395px;font-size:38px;font-weight:600;color:#2E5E4E">${it.extra}</div>`:''}
 </div>`).join('');
 
 window.seek = function(t) {
