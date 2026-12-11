@@ -1,0 +1,11 @@
+{"hook":{"top":"Paying full price at","big":"Burger King?","stamp":"FULL PRICE"},
+ "bridge":{"big":"Up to 25% off","small":"with the right card.","cta":"Here's which day ↓"},
+ "items":[
+  {"tab":"MON","title":"Monday","deal":"20%","card":"People's Bank Credit","note":"Every Monday until 28 Dec"},
+  {"tab":"TUE","title":"Tuesday","deal":"25%","card":"DFCC Credit","note":"Every Tuesday until 29 Dec"},
+  {"tab":"WED","title":"Wednesday","deal":"20%","card":"Commercial Bank Credit","note":"Every Wednesday in December","extra":"Any card: Chicken Whopper buy 1 get 1, Rs 2,100"},
+  {"tab":"THU","title":"Thursday","deal":"20%","card":"Sampath Bank Credit","note":"Every Thursday in December"},
+  {"tab":"FRI","title":"Friday","deal":"20%","card":"HNB Credit","note":"Every Friday until 25 Dec","extra":"Max discount Rs 5,000 per bill"},
+  {"tab":"SAT","title":"Saturday","deal":"15%","card":"DFCC Mastercard Credit","note":"Any day until 31 Dec","extra":"Min bill Rs 3,000"},
+  {"tab":"SUN","title":"Sunday","deal":"20%","card":"Nations Trust Bank Credit","note":"Every Sunday in December","extra":"Amex Credit too: min bill Rs 2,500"}],
+ "end":{"line":"Save this for your next Burger King run","kicker":"Every card offer in Sri Lanka, free."}}
