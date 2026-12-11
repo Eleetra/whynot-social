@@ -1,0 +1,12 @@
+{"icon":"cart",
+ "hook":{"top":"Shopping at Keells this week?","big":"Check the cap first.","color":"#2F9E44","stamp":"FULL PRICE",
+   "example":{"lines":[["Vegetables",3200],["Fruit",1800],["Meat & fish",3000]],"pct":25,"maxDiscount":1250}},
+ "bridge":{"big":"25% off","small":"but most stop at Rs 1,250 off.","cta":"Here's which day ↓"},
+ "items":[
+  {"tab":"MON","title":"Monday","deal":"25%","card":"People's Bank Credit","bank":"peoples","note":"Min Rs 5,000 · max Rs 1,250 off","extra":"Fresh produce, meat & seafood · until 31 Dec"},
+  {"tab":"TUE","title":"Tuesday","deal":"25%","card":"HNB Credit","bank":"hnb","note":"Min Rs 5,000 · max Rs 1,250 off","extra":"Fresh produce, meat & seafood · until 29 Dec"},
+  {"tab":"WED","title":"Wednesday","deal":"25%","card":"People's Bank Credit","bank":"peoples","note":"Min Rs 5,000 · max Rs 1,250 off","extra":"Fresh produce, meat & seafood · until 31 Dec"},
+  {"tab":"THU","title":"Thursday","deal":"25%","card":"BOC Credit","bank":"boc","note":"Min Rs 5,000 · max Rs 1,250 off","extra":"Fresh produce, meat & seafood · until 31 Dec"},
+  {"tab":"SAT","title":"Saturday","deal":"25%","card":"Commercial Bank Credit","bank":"combank","note":"Min Rs 6,000 · max Rs 1,500 off","extra":"Fresh produce & meat · Seylan cards: 10% to 30%"},
+  {"tab":"SUN","title":"Sunday","deal":"25%","card":"American Express Credit","bank":"amex","note":"Min Rs 6,000 · max Rs 1,500 off","extra":"Fresh meat, vegetables & fruit"}],
+ "end":{"line":"Save this before your next Keells run"}}

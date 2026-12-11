@@ -116,6 +116,7 @@ const tag = b => { const k = BANKS[b]; return k ? `<span class="btag" style="bac
 // build DOM from data
 if (DATA.tc) document.getElementById('tc').textContent = DATA.tc;
 $('h1').textContent = DATA.hook.top;
+if (DATA.hook.top.length > 24) $('h1').style.fontSize = '60px';
 const ex = Object.assign({lines:[], pct:0}, DATA.hook.example || {});
 const fmt = v => 'Rs ' + Math.round(v).toLocaleString('en-US');
 const tot = ex.lines.reduce((a,l)=>a+l[1],0), cap = ex.maxDiscount || Infinity, saved = Math.min(tot*ex.pct/100, cap);
@@ -130,9 +131,11 @@ if (!ex.lines.length) {
 }
 $('rc').firstElementChild.textContent = ex.lines.length ? 'EXAMPLE BILL' : 'YOUR BILL';
 const bc = DATA.hook.color || '#0B3D2E';
-$('h2').innerHTML = `<span style="display:inline-block;background:${bc};color:#fff;font-size:${DATA.hook.big.length>14?104:132}px;font-weight:800;letter-spacing:-2px;padding:18px 54px 26px;border-radius:40px;line-height:1">${DATA.hook.big}</span>`;
+$('h2').innerHTML = `<span style="display:inline-block;background:${bc};color:#fff;font-size:${DATA.hook.big.length>18?88:DATA.hook.big.length>14?104:132}px;font-weight:800;letter-spacing:-2px;padding:18px 54px 26px;border-radius:40px;line-height:1">${DATA.hook.big}</span>`;
 $('ic').innerHTML = ICONS[DATA.icon] ? ICONS[DATA.icon](bc) : ''; $('stamp').textContent = DATA.hook.stamp || 'FULL PRICE';
 $('b1').textContent = DATA.bridge.big; $('b2').textContent = DATA.bridge.small;
+if (DATA.bridge.small.length > 26) $('b2').style.fontSize = '58px';
+if (DATA.bridge.big.length > 12) $('b1').style.fontSize = '120px';
 $('b3').innerHTML = `<span style="background:#A7F3D0;padding:18px 44px;border-radius:44px">${DATA.bridge.cta}</span>`;
 $('lg').innerHTML = `<div style="display:inline-flex;align-items:center;gap:28px">${LOGO(130,'#fff','#0A7F55')}<span style="font-size:84px;font-weight:800;color:#fff">WhyNot.lk</span></div>`;
 $('e1').textContent = DATA.end.line; $('e3').innerHTML = (DATA.end.kicker || 'Every bank card offer and shop deal\nin Sri Lanka, in one place.').replace(/\n/g,'<br>');
