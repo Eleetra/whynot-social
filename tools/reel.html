@@ -81,7 +81,7 @@ html,body{background:#111;overflow:hidden}
    T4       end card: deep green flood, logo spring, line, url pill, kicker | impact + chime
 */
 const DATA = /*__DATA__*/{"hook":{"top":"Paying full price at","big":"Burger King?","stamp":"FULL PRICE"},"bridge":{"big":"Up to 25% off","small":"with the right card.","cta":"Here's which day ↓"},"items":[{"tab":"MON","title":"Monday","deal":"20%","card":"People's Bank Credit","note":"Every Monday until 28 Dec"}],"end":{"line":"Save this for your next Burger King run","kicker":"Every card offer in Sri Lanka, free."}};
-const ITEM = DATA.itemSeconds || 1.3, T3 = 3.5, n = DATA.items.length, T4 = T3 + n * ITEM, DUR = T4 + 3.0;
+const ITEM = DATA.itemSeconds || 2.2, T3 = 3.5, n = DATA.items.length, T4 = T3 + n * ITEM, DUR = T4 + 3.0;
 window.VIDEO = {w:1080, h:1920, duration: +DUR.toFixed(3)};
 
 function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w*t)*(1+w*t); const wd = w*Math.sqrt(1-z*z); return 1 - Math.exp(-z*w*t)*(Math.cos(wd*t) + (z*w/wd)*Math.sin(wd*t)); }
@@ -99,7 +99,7 @@ const ICONS = {
   bed: c => `<svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${c}"/><path d="M22 34v38M22 60h56v12M78 60v-8a8 8 0 00-8-8H46v16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="51" r="6" fill="#fff"/></svg>`,
   bag: c => `<svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${c}"/><rect x="26" y="38" width="48" height="38" rx="6" fill="#fff"/><path d="M38 40v-6a12 12 0 0124 0v6" fill="none" stroke="#fff" stroke-width="6"/></svg>`
 };
-const BANKS = { hnb:['HNB','#E0A100'], dfcc:['DFCC','#C62839'], combank:['ComBank','#1F5AA6'], sampath:['Sampath','#E8641B'], peoples:["People's",'#8E2043'], ntb:['NTB','#5B2C83'], amex:['Amex','#2671B9'], seylan:['Seylan','#B5135A'], ndb:['NDB','#D81F2A'], boc:['BOC','#C9960C'], nsb:['NSB','#1C7C54'], panasia:['Pan Asia','#0E6E8C'], union:['Union','#E03C31'], amana:['Amana','#2E8B57'], cash:['Any card','#0A7F55'] };
+const BANKS = { hnb:['HNB','#25B1E6'], dfcc:['DFCC','#C62839'], combank:['ComBank','#1F5AA6'], sampath:['Sampath','#E8641B'], peoples:["People's",'#8E2043'], ntb:['NTB','#0196D5'], amex:['Amex','#2671B9'], seylan:['Seylan','#B5135A'], ndb:['NDB','#D81F2A'], boc:['BOC','#C9960C'], nsb:['NSB','#1C7C54'], panasia:['Pan Asia','#0E6E8C'], union:['Union','#E03C31'], amana:['Amana','#2E8B57'], cash:['Any card','#0A7F55'] };
 const ccard = it => {
   const k = BANKS[it.bank], col = k ? k[1] : '#0B3D2E';
   const m = it.card.match(/^(.*?)\s+((?:Visa |Mastercard |Amex )?(?:Credit|Debit)(?: & Debit| or Debit)?)$/i);

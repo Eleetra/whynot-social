@@ -24,7 +24,7 @@ out.parent.mkdir(parents=True, exist_ok=True)
 build = out.with_suffix(".build.html")
 build.write_text(html)
 
-n, item = len(data["items"]), data.get("itemSeconds", 1.3)
+n, item = len(data["items"]), data.get("itemSeconds", 2.2)
 t3, t4 = 3.5, 3.5 + n * item
 if "--stills" in sys.argv:
     times = [0.6, 1.3, 2.9] + [round(t3 + i * item + 0.6, 2) for i in range(n)] + [round(t4 + 1.8, 2)]
