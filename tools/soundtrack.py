@@ -97,11 +97,8 @@ S = {k: load(v) for k, v in {
     "confirm": "kenney-interface-confirmation-001", "swoosh": "fs-786514-swoosh-v2"}.items()}
 add(fx, 0.98, S["impact"], 0.8)              # FULL PRICE stamp
 add(fx, 1.75, S["bell"], 0.5)                # saving revealed
-add(fx, 1.95 + B - 0.1, S["swoosh"], 0.35)   # green flood
-add(fx, 3.35 + B - 0.05, S["swoosh"], 0.3)   # wipe to offers
 for i in range(n):
     t = T3 + i * ITEM
-    if i: add(fx, t - 0.08, S["swoosh"], 0.25, pan=0.2)   # simple short swoosh between days
     add(fx, t + 0.02, S["tick"], 0.45)
 add(fx, T4, S["impact"], 0.6)
 add(fx, T4 + 0.9, S["bell"], 0.55)
