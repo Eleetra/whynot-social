@@ -79,7 +79,7 @@ for i in range(int(DUR / beat) + 1):
     full = groove_on <= t < groove_off
     if inbar in (0, 2) or (full and inbar == 3):
         for m in chords[bar]: add(mus, t, keys(m, 1.0, 0.7 if inbar == 0 else 0.35), 0.05, pan=-0.2 + 0.13 * chords[bar].index(m))
-    add(mus, t + beat/2, noise(0.06, 0.02), 0.03 if full else 0.018, pan=0.3)
+    if full: add(mus, t + beat/2, noise(0.06, 0.02), 0.03, pan=0.3)
     if full:
         add(mus, t, kick(), 0.42)
         add(mus, t, bass(roots[bar]), 0.2)
@@ -95,21 +95,14 @@ S = {k: load(v) for k, v in {
     "swipe": "fs-702773-swipe-wav", "bell": "fs-571513-soft-notifications-bell-ding-d",
     "tick": "fs528561", "riser": "fs-685256-riser-sound-effect-short-wav",
     "confirm": "kenney-interface-confirmation-001", "swoosh": "fs-786514-swoosh-v2"}.items()}
-add(fx, 0.25, S["pop"], 0.8)                 # shop badge pops in
-add(fx, 0.45, S["swoosh"], 0.5)              # receipt rises
-add(fx, 0.98, S["impact"], 0.9)              # FULL PRICE stamp
-add(fx, 1.58, S["swipe"], 0.35)              # total crossed out
-add(fx, 1.75, S["bell"], 0.6)                # saving revealed
-add(fx, 1.95 + B - 0.15, S["woosh"], 0.6)   # green flood
-add(fx, 2.15 + B, S["pop"], 0.6)             # big number
-add(fx, 2.85 + B, S["confirm"], 0.5)         # call-to-action pill
-add(fx, 3.35 + B - 0.05, S["swoosh"], 0.6)   # circle wipe to offers
+add(fx, 0.98, S["impact"], 0.8)              # FULL PRICE stamp
+add(fx, 1.75, S["bell"], 0.5)                # saving revealed
+add(fx, 1.95 + B - 0.1, S["swoosh"], 0.35)   # green flood
+add(fx, 3.35 + B - 0.05, S["swoosh"], 0.3)   # wipe to offers
 for i in range(n):
     t = T3 + i * ITEM
-    if i: add(fx, t - 0.16, S["swipe"], 0.4, pan=0.2)
-    add(fx, t + 0.02, S["tick"], 0.6)
-rl = len(S["riser"]) / SR
-add(fx, T4 - min(rl, 1.6), S["riser"][-int(min(rl, 1.6) * SR):], 0.45)
+    if i: add(fx, t - 0.08, S["swoosh"], 0.25, pan=0.2)   # simple short swoosh between days
+    add(fx, t + 0.02, S["tick"], 0.45)
 add(fx, T4, S["impact"], 0.6)
 add(fx, T4 + 0.9, S["bell"], 0.55)
 
