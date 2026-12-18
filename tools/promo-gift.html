@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!--
+Beat sheet (timed to the ElevenLabs VO, offset 0.15 s)
+ 0.00 S1 hook   red gift box shakes, tag "TO: YOUR BANK CARD"; captions follow VO; 1.60 "gift" -> lid bursts, tags fly  [thud]
+ 2.60 S2        "Let's open them"; red "4 GIFTS" tag zooms into camera and floods red                           [kick fill]
+ 3.70 G1        Cool Planet: box drops, bow pops [pop], lid off, 4 bank cards fly to date rows [tick each]
+ 9.85 G2        Singer: box, bow pop, lid off, UP TO 60% OFF slams [ting]
+13.60 G3        Pizza Hut: box, bow pop, lid off, Rs 7,890 bundle [ting]
+17.25 G4        Keells: box, bow pop, lid off, 6 day rows [tick each]
+22.05 S7        four open boxes; "Every Christmas offer." / "One site." [thud on 23.5]
+24.30 S8        end card: logo, whynot.lk, tagline, Merry Christmas & Happy New Year, confetti [bell 27.0]
+-->
+<style>
+/*__FONTS__*/
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B3D2E;font-family:PJ,sans-serif;-webkit-font-smoothing:antialiased}
+.sc{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.pill{display:inline-block;padding:16px 34px;border-radius:999px;font-weight:800}
+.flake{position:absolute;left:0;top:0;border-radius:50%;background:#fff}
+/* gift box (2.5D) */
+.gb{position:absolute;left:0;top:0;width:0;height:0}
+.gb .shadow{position:absolute;left:-250px;top:200px;width:500px;height:60px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(10px)}
+.gb .body{position:absolute;left:-210px;top:-160px;width:420px;height:360px;border-radius:14px;overflow:hidden}
+.gb .bside{position:absolute;left:210px;top:-160px;width:62px;height:360px;transform-origin:0 0;transform:skewY(-34deg);border-radius:0 10px 10px 0}
+.gb .top{position:absolute;left:-210px;top:-202px;width:420px;height:42px;transform-origin:0 100%;transform:skewX(-55.9deg)}
+.gb .rv{position:absolute;left:50%;top:0;bottom:0;width:62px;margin-left:-31px;background:#FFD166}
+.gb .rh{position:absolute;left:0;right:0;top:50%;height:52px;margin-top:-26px;background:#FFD166}
+.gb .lidw{position:absolute;left:0;top:0;width:0;height:0}
+.gb .lid{position:absolute;left:-236px;top:-262px;width:472px;height:112px;border-radius:14px;overflow:hidden;box-shadow:0 10px 18px rgba(0,0,0,.25)}
+.gb .lside{position:absolute;left:236px;top:-262px;width:62px;height:112px;transform-origin:0 0;transform:skewY(-34deg);border-radius:0 10px 10px 0}
+.gb .bow{position:absolute;left:-150px;top:-420px;width:300px;height:190px}
+.gb .tagw{position:absolute;left:150px;top:-40px;transform-origin:0 0}
+.tag{position:relative;background:#FFF6E3;border-radius:16px 16px 16px 16px;padding:22px 30px 22px 56px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap;color:#0B3D2E}
+.tag:before{content:'';position:absolute;left:20px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:rgba(0,0,0,.18)}
+.tag small{display:block;font-size:24px;font-weight:800;letter-spacing:4px;color:#C8102E}
+.tag b{display:block;font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+/* flying discount tags */
+.ft{position:absolute;left:0;top:0;padding:18px 30px;border-radius:20px;font-weight:800;font-size:60px;white-space:nowrap;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+/* gift scene */
+.hd{position:absolute;left:90px;top:200px;font-size:32px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.8);white-space:nowrap}
+.shop{position:absolute;left:86px;top:250px;font-weight:800;color:#fff;letter-spacing:-3px;line-height:1.05;white-space:nowrap}
+.sub{position:absolute;left:90px;font-family:IS;font-style:italic;font-size:64px;color:#FFD166;white-space:nowrap}
+.row{position:absolute;left:90px;right:140px;height:110px;display:flex;align-items:center}
+.row .cards{position:relative;width:196px;height:106px;flex:none}
+.mc{position:absolute;top:0;width:168px;height:106px;border-radius:12px;overflow:hidden;box-shadow:0 8px 16px rgba(0,0,0,.25)}
+.mc:after{content:'';position:absolute;right:-40px;top:-50px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14)}
+.mc i{position:absolute;left:14px;top:20px;width:30px;height:22px;border-radius:5px;background:#F3D98B}
+.mc b{position:absolute;left:14px;bottom:9px;font-size:22px;font-weight:800;color:#fff;letter-spacing:.3px}
+.row .tx{flex:1;margin-left:26px;white-space:nowrap}
+.row .tx b{display:block;font-size:54px;font-weight:800;color:#fff;line-height:1.05}
+.row .tx span{display:block;font-size:31px;font-weight:600;color:rgba(255,255,255,.78)}
+.row .dl{width:240px;flex:none;text-align:right;font-size:78px;font-weight:800;color:#FFD166;white-space:nowrap;letter-spacing:-2px}
+.dense .row .tx span{font-size:26px}.dense .row .dl{font-size:70px}
+.row .dl small{font-size:30px;letter-spacing:0;margin-left:6px}
+.row .dl em{font-style:normal;font-size:26px;letter-spacing:1px;display:block;text-align:right;line-height:1;margin-bottom:-4px}
+.pre{position:absolute;left:96px;font-size:44px;font-weight:800;letter-spacing:5px;color:#FFD166;white-space:nowrap}
+.deal{position:absolute;left:80px;font-weight:800;color:#FFD166;line-height:1;letter-spacing:-8px;white-space:nowrap;transform-origin:0 70%}
+.deal small{font-size:.38em;letter-spacing:0;margin-left:16px}
+.note{position:absolute;left:90px;right:140px;font-size:44px;font-weight:700;color:#fff;line-height:1.3}
+.chip{position:absolute;left:90px;display:flex;align-items:center;gap:20px;background:#fff;border-radius:26px;padding:20px 34px 20px 24px;font-size:48px;font-weight:800;white-space:nowrap;box-shadow:0 12px 26px rgba(0,0,0,.2)}
+.chip i{width:28px;height:58px;border-radius:8px}
+.when{position:absolute;left:90px;font-size:40px;font-weight:700;color:#fff;border:4px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 30px;white-space:nowrap}
+.tc{position:absolute;left:0;right:0;top:1580px;text-align:center;font-size:28px;font-weight:600;color:rgba(255,255,255,.7)}
+.cap{position:absolute;left:60px;right:60px;text-align:center;font-weight:800;color:#fff;line-height:1.08}
+.cap span{display:inline-block;margin:0 .12em}
+#grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%)}
+</style></head>
+<body>
+<div id="stage" class="sc"></div>
+<div id="snow" class="sc" style="pointer-events:none"></div>
+<div id="vig"></div>
+<canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+<script>
+const DUR = 29.5;
+window.VIDEO = {w:1080, h:1920, duration: DUR};
+// ---------- helpers (explainer-high-energy) ----------
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w*t)*(1+w*t); const wd = w*Math.sqrt(1-z*z); return 1 - Math.exp(-z*w*t)*(Math.cos(wd*t) + (z*w/wd)*Math.sin(wd*t)); }
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,k)=>a+(b-a)*k, seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease = x => (x = clamp(x), x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2);
+const eout = x => (x = clamp(x), 1 - Math.pow(1-x, 3));
+const ein = x => (x = clamp(x), x*x*x);
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+const R = rng(42);
+const $ = id => document.getElementById(id);
+const LOGO = (s, bg, fg) => `<svg viewBox="0 0 640 640" width="${s}" height="${s}"><rect width="640" height="640" rx="120" fill="${bg}"/><rect x="152" y="152" width="90" height="90" rx="20" fill="${fg}"/><rect x="398" y="398" width="90" height="90" rx="20" fill="${fg}"/><rect x="195" y="277" width="250" height="86" rx="22" fill="${fg}" transform="rotate(-45 320 320)"/></svg>`;
+const BOW = c => `<svg viewBox="0 0 300 190"><path d="M150 150 C 70 40, 0 70, 30 130 C 50 170, 110 160, 150 150Z" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width="4"/><path d="M150 150 C 230 40, 300 70, 270 130 C 250 170, 190 160, 150 150Z" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width="4"/><path d="M150 150 L 110 190 M150 150 L 190 190" stroke="${c}" stroke-width="26" stroke-linecap="round"/><circle cx="150" cy="150" r="30" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="4"/></svg>`;
+const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = v => Math.round(clamp(v*k, 0, 255)); return `rgb(${f(n>>16)},${f((n>>8)&255)},${f(n&255)})`; };
+const BANK = {seylan:['Seylan','#B5135A'], ntb:['NTB','#0196D5'], amex:['Amex','#2671B9'], ndb:['NDB','#D81F2A'], peoples:["People's",'#8E2043'], hnb:['HNB','#25B1E6'], boc:['BOC','#C9960C'], union:['Union','#E03C31'], combank:['ComBank','#1F5AA6']};
+const mini = (k, x = 0) => `<div class="mc" style="left:${x}px;background:${BANK[k][1]}"><i></i><b>${BANK[k][0]}</b></div>`;
+function gbox(id, col, tagHTML) {
+  return `<div class="gb" id="${id}"><div class="shadow"></div>
+   <div class="bside" style="background:${shade(col,.62)}"></div>
+   <div class="top" style="background:${shade(col,.32)}"></div>
+   <div class="body" style="background:${col}"><div class="rv"></div><div class="rh"></div></div>
+   <div class="lidw" id="${id}L"><div class="lside" style="background:${shade(col,.55)}"></div><div class="lid" style="background:${shade(col,1.08)}"><div class="rv"></div></div>
+     <div class="bow" id="${id}B">${BOW('#FFD166')}</div></div>
+   ${tagHTML ? `<div class="tagw" id="${id}T"><div class="tag">${tagHTML}</div></div>` : ''}</div>`;
+}
+// ---------- VO timing (seconds in the video) ----------
+const V = {l1:[0.15,2.46], l2:[2.69,3.47], l3:[3.75,9.71], l4:[9.92,13.47], l5:[13.71,17.09], l6:[17.33,21.89], l7:[22.15,24.17], l8a:[24.40,25.59], l8b:[25.82,27.71]};
+const S = {s1:0, s2:2.6, g:[3.7, 9.85, 13.6, 17.25], s7:22.05, s8:24.3};
+window.TIMES = {V, S, DUR};
+const GIFT_AT = 1.6;
+// ---------- content (checked on whynot.lk, 19 Dec 2026) ----------
+const G = [
+  {bg:'#C8102E', box:'#0A7F55', hd:'GIFT 1 / 4 · CLOTHES', shop:'Cool Planet', sub:'Which card, which day?', rows:[
+    {c:['seylan'], d:'21 & 22 Dec', n:'Seylan Credit', v:'25%'},
+    {c:['ntb','amex'], d:'23 Dec', n:'NTB or Amex cards', v:'25%'},
+    {c:['ndb'], d:'24 Dec', n:'NDB Credit', v:'15%'},
+    {c:['peoples'], d:'30 Dec', n:"People's Bank Credit", v:'20%'}], tc:'Max discounts & exclusions apply · check with your bank'},
+  {bg:'#0A7F55', box:'#C8102E', hd:'GIFT 2 / 4 · GIFTS', shop:'Singer', pre:'UP TO', deal:'60%', unit:'OFF', note:'Selected items, with cards from many banks', chip:["HNB, People's, NTB & more", '#1E9ACF'], when:'Till 31 Dec', tc:'T&Cs apply · selected items · check with your bank'},
+  {bg:'#0B3D2E', box:'#C8102E', hd:'GIFT 3 / 4 · DINNER', shop:'Pizza Hut', pre:'CHRISTMAS BUNDLE', deal:'Rs 7,890', unit:'', note:'2 large pizzas, 4 sides & a Jumbo Coke. Save up to Rs 5,720.', chip:['Any card or cash', '#0A7F55'], when:'Till 31 Dec · dine-in', tc:'T&Cs apply · check with Pizza Hut'},
+  {bg:'#C8102E', box:'#0A7F55', hd:'GIFT 4 / 4 · GROCERIES', shop:'Keells', sub:'A card for every day', rows:[
+    {c:['peoples'], d:'Mon & Wed', n:"People's Bank Credit", v:'25%'},
+    {c:['hnb'], d:'Tuesday', n:'HNB Credit · till 29 Dec', v:'25%'},
+    {c:['boc'], d:'Thursday', n:'BOC Credit', v:'25%'},
+    {c:['union'], d:'Friday', n:'Union Credit · till 25 Dec', v:'25%'},
+    {c:['combank'], d:'Saturday', n:'ComBank Credit · till 26 Dec', v:'25%', up:1},
+    {c:['amex'], d:'Sunday', n:'Amex Credit · fresh food', v:'25%'}], tc:'Min bills & max discounts apply · check with your bank'}];
+const CAL = `<svg viewBox="0 0 100 100" width="38" height="38" style="vertical-align:-6px;margin-right:12px" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><rect x="12" y="20" width="76" height="68" rx="10"/><path d="M12 42h76M32 10v18M68 10v18"/></svg>`;
+// ---------- build DOM ----------
+let html = '';
+// S1 + S2 share one scene (deep green)
+html += `<div class="sc" id="S1" style="background:#0B3D2E">
+  <div class="cap" id="cap1" style="top:300px;font-size:84px"></div>
+  <div class="cap" id="cap2" style="top:420px;font-size:150px;color:#FFD166;letter-spacing:-4px"></div>
+  <div class="cap" id="cap3" style="top:300px;font-size:96px"></div>
+  ${gbox('hb', '#C8102E', '<small>TO</small><b>Your bank card</b>')}
+  <div id="fts"></div>
+  <div class="abs" id="zoomtag" style="left:0;top:0"><div class="ft" style="position:relative;background:#C8102E;color:#fff;font-size:64px">4 GIFTS →</div></div></div>`;
+G.forEach((g, i) => {
+  const shopSize = g.shop.length > 9 ? 130 : 160;
+  let inner = `<div class="hd" id="hd${i}">${g.hd}</div><div class="shop" id="sh${i}" style="font-size:${shopSize}px">${g.shop}</div>`;
+  if (g.rows) {
+    const top0 = g.rows.length > 4 ? 500 : 540, gap = g.rows.length > 4 ? 122 : 165;
+    inner += `<div class="sub" id="sb${i}" style="top:${top0 - 110}px">${g.sub}</div>`;
+    g.rows.forEach((r, j) => {
+      inner += `<div class="row" id="r${i}_${j}" style="top:${top0 + 30 + j*gap}px"><div class="cards" id="rc${i}_${j}">${r.c.map((k, q) => mini(k, q*22)).join('')}</div>
+        <div class="tx" id="rt${i}_${j}"><b>${r.d}</b><span>${r.n}</span></div><div class="dl" id="rd${i}_${j}">${r.up ? '<em>UP TO</em>' : ''}${r.v}<small>OFF</small></div></div>`;
+    });
+  } else {
+    const dTop = g.pre ? 560 : 520, dSize = g.deal.length <= 3 ? 300 : 200;
+    inner += `<div class="pre" id="pr${i}" style="top:${dTop - 50}px">${g.pre}</div>
+      <div class="deal" id="dl${i}" style="top:${dTop}px;font-size:${dSize}px">${g.deal}${g.unit ? `<small>${g.unit}</small>` : ''}</div>
+      <div class="note" id="nt${i}" style="top:${dTop + (dSize > 250 ? 320 : 240)}px">${g.note}</div>
+      <div class="chip" id="cp${i}" style="top:${dTop + (dSize > 250 ? 470 : 420)}px;color:${g.chip[1]}"><i style="background:${g.chip[1]}"></i>${g.chip[0]}</div>
+      <div class="when" id="wh${i}" style="top:${dTop + (dSize > 250 ? 600 : 550)}px">${CAL}${g.when}</div>`;
+  }
+  inner += `<div class="tc">${g.tc}</div>`;
+  html += `<div class="sc${g.rows && g.rows.length > 4 ? ' dense' : ''}" id="G${i}" style="background:${g.bg}">${inner}${gbox('gb'+i, g.box, '')}</div>`;
+});
+// S7
+const S7C = ['#C8102E','#0A7F55','#0B3D2E','#C8102E'];
+html += `<div class="sc" id="S7" style="background:#FFF6E9">
+  <div class="c" id="s7a" style="top:560px;font-size:84px;font-weight:800;color:#0B3D2E">Every Christmas offer.</div>
+  <div class="c" id="s7b" style="top:690px;font-size:210px;font-weight:800;color:#C8102E;letter-spacing:-7px;line-height:1">One site.</div>
+  <div class="c" id="s7c" style="top:960px;font-size:50px;font-weight:700;color:#0A7F55">Free. No sign-up. No card numbers.</div>
+  ${S7C.map((c, k) => gbox('sb7'+k, c, '')).join('')}</div>`;
+// S8
+html += `<div class="sc" id="S8" style="background:#0B3D2E">
+  <div class="c" id="e0" style="top:400px"><div style="display:inline-flex;align-items:center;gap:26px">${LOGO(130,'#fff','#0A7F55')}<span style="font-size:88px;font-weight:800;color:#fff">WhyNot.lk</span></div></div>
+  <div class="c" id="e1" style="top:600px;font-family:IS;font-style:italic;font-size:150px;color:#FFD166;letter-spacing:-1px">Merry Christmas</div>
+  <div class="c" id="e2" style="top:780px;font-size:76px;font-weight:800;color:#fff">& Happy New Year</div>
+  <div class="c" id="e3" style="top:1000px;font-size:62px;font-weight:800;color:#A7F3D0">Before you pay, why not check?</div>
+  <div class="c" id="e4" style="top:1120px"><span class="pill" style="background:#fff;color:#0A7F55;font-size:80px;padding:20px 60px">whynot.lk</span></div>
+  <div class="c" id="e5" style="top:1330px;font-size:40px;font-weight:600;color:rgba(255,255,255,.8);line-height:1.4">Every bank card offer and shop deal<br>in Sri Lanka, in one place.</div>
+  <div id="conf" class="sc"></div></div>`;
+$('stage').innerHTML = html;
+// hook captions (word times estimated from syllables inside the VO line)
+const W1 = [['Your',.15],['bank',.38],['card',.6],['has',.83],['a',.98]], W2 = [['Christmas',1.1],['gift',1.6]], W3 = [['for',1.85],['you.',2.02]];
+$('cap1').innerHTML = W1.map((w,k)=>`<span id="w1_${k}">${w[0]}</span>`).join('');
+$('cap2').innerHTML = W2.map((w,k)=>`<span id="w2_${k}">${w[0]}</span>`).join('');
+// flying tags from the hook box
+const FT = [['25% OFF','#FFD166','#0B3D2E',-320,-230,-12],['UP TO 60%','#fff','#C8102E',230,-280,9],['SAVE Rs 5,720','#A7F3D0','#0B3D2E',-230,420,7],['20% OFF','#fff','#0A7F55',340,40,-8],['25% OFF','#FFD166','#C8102E',-390,90,4]];
+$('fts').innerHTML = FT.map((f,k)=>`<div class="ft" id="ft${k}" style="background:${f[1]};color:${f[2]}">${f[0]}</div>`).join('');
+// snow, confetti
+const FL = Array.from({length: 42}, () => ({x: R()*1080, y: R()*1920, r: 7 + R()*12, v: 60 + R()*90, d: R()*6.28}));
+$('snow').innerHTML = FL.map((f,i)=>`<div class="flake" id="f${i}" style="width:${f.r}px;height:${f.r}px"></div>`).join('');
+const CF = Array.from({length: 50}, () => ({x: R()*1080, y0: -60 - R()*700, v: 380 + R()*420, s: 16 + R()*16, r: R()*360, w: (R()-.5)*420, c: ['#FFD166','#A7F3D0','#E5484D','#fff'][Math.floor(R()*4)]}));
+$('conf').innerHTML = CF.map((c,i)=>`<div id="cf${i}" style="position:absolute;width:${c.s}px;height:${c.s*0.55}px;background:${c.c};border-radius:3px"></div>`).join('');
+// grain tiles (seeded, baked once)
+const GR = []; { const cv = $('grain'), g = cv.getContext('2d'); for (let k = 0; k < 4; k++) { const im = g.createImageData(540, 960); for (let p = 0; p < im.data.length; p += 4) { const v = 128 + (R() - .5) * 90; im.data[p] = im.data[p+1] = im.data[p+2] = v; im.data[p+3] = 255; } GR.push(im); } }
+// ---------- animation helpers ----------
+const show = (id, on) => { $(id).style.display = on ? '' : 'none'; };
+const pop = (el, t, a, from = 1.5, w = 16, z = .55) => { const k = spring(t - a, w, z); el.style.opacity = clamp((t - a)/0.08); el.style.transform = `scale(${lerp(from, 1, k)})`; };
+const up = (el, t, a, d = 60, dur = .3) => { const k = eout(seg(t, a, a + dur)); el.style.opacity = k; el.style.transform = `translateY(${(1-k)*d}px)`; };
+// gift box pose. land: time it lands; open: time lid flies; returns nothing, sets transforms
+function boxPose(id, t, {x, y, s = 1, land, bow, open, shake = 0, rot = 0, lidFly = [520, -1300, 50]}) {
+  const el = $(id); const k = spring(t - land + .35, 13, .5);
+  const fall = land === -1 ? 0 : (1 - k) * -1500;
+  const sq = land === -1 ? 0 : Math.exp(-Math.max(0, t - land) * 9) * (t > land ? .08 : 0);
+  const sh = shake ? Math.sin(t * 46) * shake : 0;
+  el.style.transform = `translate(${x}px,${y + fall}px) rotate(${rot + sh}deg) scale(${s * (1 + sq)},${s * (1 - sq)})`;
+  // bow pops off
+  const bw = $(id + 'B'); if (bw) { const b = ein(seg(t, bow, bow + .45)); bw.style.transform = `translate(${b*-240}px,${b*-700}px) rotate(${b*-70}deg)`; bw.style.opacity = 1 - seg(t, bow + .25, bow + .45); }
+  // ribbon slides off the body once the bow has gone
+  el.querySelectorAll('.body .rv').forEach(r => { r.style.transform = `translateY(${eout(seg(t, bow + .05, bow + .35)) * 380}px)`; });
+  el.querySelectorAll('.body .rh').forEach(r => { r.style.transform = `translateX(${eout(seg(t, bow + .05, bow + .35)) * 440}px)`; });
+  const lid = $(id + 'L'); const L = ein(seg(t, open, open + .5));
+  lid.style.transform = `translate(${L*lidFly[0]}px,${L*lidFly[1]}px) rotate(${L*lidFly[2]}deg)`; lid.style.opacity = 1 - seg(t, open + .3, open + .5);
+}
+// ---------- seek ----------
+window.seek = function(t) {
+  t = clamp(t, 0, DUR - 1e-4);
+  const inS1 = t < S.g[0];
+  show('S1', inS1);
+  if (inS1) {
+    // captions
+    W1.forEach((w,k)=>{ const e = $('w1_'+k); const a = w[1]; e.style.opacity = clamp((t-a)/.08); e.style.transform = `translateY(${(1-eout(seg(t,a,a+.2)))*30}px)`; });
+    W2.forEach((w,k)=>{ const e = $('w2_'+k); pop(e, t, w[1], 1.6, 20, .5); });
+    $('cap3').innerHTML = ''; // "for you" rides under the gold line
+    const capOut = seg(t, 2.45, 2.65);
+    $('cap1').style.opacity = 1 - capOut; $('cap2').style.opacity = 1 - capOut;
+    // box: already on screen at frame 0, shaking harder until it bursts
+    const shake = t < GIFT_AT ? lerp(2, 7, seg(t, 0, GIFT_AT)) : 0;
+    boxPose('hb', t, {x: 540, y: 1180 + (t > 2.6 ? -0 : 0), s: 1.05, land: -1, bow: GIFT_AT - .05, open: GIFT_AT, shake, lidFly:[-480,-1400,-60]});
+    $('hbT').style.transform = `rotate(${8 + Math.sin(t*5)*4}deg)`;
+    $('hbT').style.opacity = 1 - seg(t, 2.6, 2.8);
+    $('hb').style.opacity = 1 - seg(t, 3.2, 3.5);
+    // flying tags
+    FT.forEach((f,k)=>{ const e = $('ft'+k), a = GIFT_AT + .04*k, s = spring(t - a, 12, .6);
+      e.style.opacity = t < a ? 0 : 1 - seg(t, 3.15, 3.35);
+      e.style.transform = `translate(${540 - 150 + f[3]*s}px,${1080 + f[4]*s}px) rotate(${f[5]*s + Math.sin(t*3+k)*3}deg) scale(${lerp(.3,1,s)})`; });
+    // S2: "Let's open them" + 4 GIFTS tag zooms into camera
+    const c3 = $('cap3'); c3.innerHTML = `<span style="color:#fff">Let's open them</span>`; c3.style.top = '330px';
+    c3.style.opacity = clamp((t - V.l2[0])/.1) * (1 - seg(t, 3.3, 3.45)); c3.style.transform = `scale(${lerp(1.3,1,spring(t - V.l2[0], 18, .6))})`;
+    const z = $('zoomtag'), za = S.s2 + .25, zk = spring(t - za, 16, .6), zz = ein(seg(t, 3.25, S.g[0]));
+    z.style.opacity = t < za ? 0 : 1;
+    z.style.transform = `translate(${330}px,${760}px) rotate(${lerp(-10, 0, zz)}deg) scale(${lerp(.4,1,zk) * (1 + zz*28)})`;
+    z.style.transformOrigin = '200px 50px';
+  }
+  // gift scenes
+  G.forEach((g, i) => {
+    const a = S.g[i], b = i < 3 ? S.g[i+1] : S.s7, el = $('G'+i);
+    const vis = t >= a && t < b + .45;
+    el.style.display = vis ? '' : 'none'; if (!vis) return;
+    el.style.zIndex = 10 + i;
+    // reveal: circle flood from where the previous box sat (first one is already red from the zoom)
+    el.style.clipPath = i === 0 ? 'none' : `circle(${eout(seg(t, a, a + .42)) * 2300}px at 540px 1330px)`;
+    up($('hd'+i), t, a + .15, 30); up($('sh'+i), t, a + .2, 70);
+    const land = a + .45, bow = a + .65, open = a + .85;
+    boxPose('gb'+i, t, {x: 540, y: g.rows ? 1430 : 1360, s: g.rows ? .5 : .7, land, bow, open, lidFly: i % 2 ? [-520,-1300,-50] : [520,-1300,50]});
+    if (g.rows) {
+      up($('sb'+i), t, a + .35, 30);
+      const st = g.rows.length > 4 ? .24 : .32;
+      g.rows.forEach((r, j) => {
+        const ta = open + .15 + j*st, k = spring(t - ta, 13, .7);
+        const row = $(`r${i}_${j}`), top = parseFloat(row.style.top);
+        const cards = $(`rc${i}_${j}`);
+        cards.style.opacity = t < ta ? 0 : 1;
+        cards.style.transform = `translate(${(1-k)*(450 - 90)}px,${(1-k)*(1300 - top)}px) rotate(${(1-k)*-25}deg) scale(${lerp(.5,1,k)})`;
+        up($(`rt${i}_${j}`), t, ta + .18, 0, .25); pop($(`rd${i}_${j}`), t, ta + .22, 1.6, 18, .55);
+      });
+    } else {
+      const ta = open + .12;
+      up($('pr'+i), t, ta + .1, 20);
+      const dl = $('dl'+i), k = spring(t - ta, 12, .55);
+      dl.style.opacity = t < ta ? 0 : 1;
+      dl.style.transform = `translateY(${(1-k)*600}px) scale(${lerp(.3,1,k)})`;
+      up($('nt'+i), t, ta + .45, 40); pop($('cp'+i), t, ta + .7, .6); up($('wh'+i), t, ta + .9, 30);
+    }
+  });
+  // S7: one site
+  const v7 = t >= S.s7 && t < S.s8 + .45; show('S7', v7);
+  if (v7) {
+    $('S7').style.zIndex = 20; $('S7').style.clipPath = `circle(${eout(seg(t, S.s7, S.s7 + .42))*2300}px at 540px 1330px)`;
+    up($('s7a'), t, V.l7[0] + .05, 50); pop($('s7b'), t, 23.45, 1.8, 18, .5); up($('s7c'), t, 23.8, 30);
+    S7C.forEach((c, k) => boxPose('sb7'+k, t, {x: 175 + k*243, y: 1330, s: .4, land: S.s7 + .3 + k*.12, bow: -9, open: -9}));
+  }
+  // S8: end card
+  const v8 = t >= S.s8; show('S8', v8);
+  if (v8) {
+    $('S8').style.zIndex = 21; $('S8').style.clipPath = `circle(${eout(seg(t, S.s8, S.s8 + .42))*2300}px at 540px 820px)`;
+    pop($('e0'), t, V.l8a[0], .5); pop($('e4'), t, V.l8a[0] + .45, .6);
+    up($('e3'), t, V.l8b[0], 40);
+    pop($('e1'), t, 27.0, 1.4, 14, .6); up($('e2'), t, 27.4, 40); up($('e5'), t, 27.8, 30);
+    CF.forEach((c,i)=>{ const s = t - 27.0, e = $('cf'+i); if (s < 0) { e.style.opacity = 0; return; }
+      e.style.opacity = clamp(1 - (s - 1.6)/.6); e.style.transform = `translate(${c.x + Math.sin(s*3 + i)*30 + c.w*s*.2}px,${c.y0 + c.v*s}px) rotate(${c.r + s*300}deg)`; });
+  }
+  // snow on dark/red scenes, not on the cream one
+  const snowOn = !(t >= S.s7 + .3 && t < S.s8 + .2);
+  $('snow').style.display = snowOn ? '' : 'none'; $('snow').style.zIndex = 30;
+  if (snowOn) FL.forEach((f,i)=>{ const y = (f.y + t*f.v) % 1960 - 40, x = f.x + Math.sin(t*1.2 + f.d)*26; const e = $('f'+i); e.style.transform = `translate(${x}px,${y}px)`; e.style.opacity = .4; });
+  $('vig').style.zIndex = 31; $('grain').style.zIndex = 32;
+  $('grain').getContext('2d').putImageData(GR[Math.floor(t * 12) % 4], 0, 0);
+};
+if (!location.search.includes('render')) { let t0 = performance.now(); (function loop(){ seek(((performance.now()-t0)/1000) % DUR); requestAnimationFrame(loop); })(); } else seek(0);
+</script>
+</body></html>
