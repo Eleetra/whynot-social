@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>WhyNot.lk Christmas & New Year promo</title>
+<style>
+/*__FONTS__*/
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#111;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#F4FBF7;font-family:PJ,sans-serif;transform-origin:0 0}
+.L{position:absolute;inset:0}
+.abs{position:absolute;white-space:nowrap}
+.c{left:0;right:0;text-align:center}
+.flake{position:absolute;border-radius:50%}
+.rc{position:absolute;left:170px;top:760px;width:740px;background:#fff;border-radius:30px;box-shadow:0 30px 60px rgba(11,61,46,.14);padding:44px 56px;color:#0B3D2E;overflow:hidden}
+.ri{display:flex;justify-content:space-between;font-size:40px;font-weight:600;color:#2E5E4E;height:64px;align-items:center}
+.stamp{position:absolute;left:540px;top:1370px;font-weight:800;font-size:110px;color:#E5484D;border:12px solid #E5484D;border-radius:24px;padding:4px 36px;white-space:nowrap}
+.tag{position:absolute;left:110px;top:560px;width:860px;height:900px;background:#fff;border-radius:40px 40px 40px 40px;box-shadow:0 30px 70px rgba(11,61,46,.16);padding:70px 70px 0}
+.tag .hole{position:absolute;left:50%;top:-34px;width:70px;height:70px;margin-left:-35px;border-radius:50%;background:#F4FBF7;border:10px solid #E8C65A}
+.tag .kick{font-size:36px;font-weight:800;letter-spacing:4px;color:#C8102E}
+.tag .shop{font-size:96px;font-weight:800;color:#0B3D2E;letter-spacing:-2px;margin-top:18px}
+.tag .deal{font-size:150px;font-weight:800;color:#0A7F55;letter-spacing:-5px;line-height:1;margin-top:26px}
+.tag .what{font-size:44px;font-weight:700;color:#2E5E4E;margin-top:22px;white-space:normal;line-height:1.25}
+.tag .pay{position:absolute;left:70px;right:70px;bottom:70px;border-radius:26px;padding:26px 34px;color:#fff;font-size:44px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.tag .pay small{font-size:30px;font-weight:700;opacity:.9}
+.phone{position:absolute;left:230px;top:430px;width:620px;height:1180px;border-radius:70px;background:#0B3D2E;padding:22px;box-shadow:0 40px 80px rgba(11,61,46,.25)}
+.screen{position:absolute;inset:22px;border-radius:52px;background:#F4FBF7;overflow:hidden}
+.chip{display:inline-block;font-size:28px;font-weight:800;padding:14px 22px;border-radius:999px;margin:0 10px 12px 0;border:3px solid #CDEBDC;color:#0B3D2E;background:#fff}
+.row{position:absolute;left:28px;right:28px;height:150px;background:#fff;border-radius:26px;border:3px solid #E3EFE8;padding:22px 26px}
+.row b{display:block;font-size:34px;color:#0B3D2E}
+.row span{font-size:26px;font-weight:600;color:#5C7F71}
+.yc{position:absolute;right:22px;top:22px;background:#0A7F55;color:#fff;font-size:24px;font-weight:800;padding:8px 16px;border-radius:999px}
+#ui{position:fixed;left:8px;bottom:8px;color:#fff;font:14px sans-serif;z-index:9}
+</style></head>
+<body>
+<div id="stage">
+  <div class="L" id="snow"></div>
+  <!-- S1 hook -->
+  <div class="L" id="s1">
+    <div class="abs c" id="k1" style="top:250px"><span style="display:inline-block;background:#C8102E;color:#fff;font-size:38px;font-weight:800;letter-spacing:3px;padding:14px 34px;border-radius:999px">CHRISTMAS + NEW YEAR</span></div>
+    <div class="abs c" id="w1" style="top:370px;font-size:96px;font-weight:800;color:#0B3D2E;letter-spacing:-2px">This December,</div>
+    <div class="abs c" id="w2" style="top:480px;font-size:98px;font-weight:800;color:#0A7F55;letter-spacing:-3px">don't pay full price.</div>
+    <div class="rc" id="rc">
+      <div style="font-size:30px;font-weight:800;letter-spacing:3px;color:#7A9C8E;margin-bottom:18px">YOUR DECEMBER BILL</div>
+      <div id="rlines"></div>
+      <div style="height:3px;background:#E3EFE8;margin:16px 0 14px"></div>
+      <div style="display:flex;justify-content:space-between;font-size:50px;font-weight:800"><span>TOTAL</span><span id="rtot">Rs 0</span></div>
+    </div>
+    <div class="stamp" id="stamp">FULL PRICE?</div>
+  </div>
+  <!-- S2 -->
+  <div id="flood" style="position:absolute;left:0;right:0;bottom:0;background:#0A7F55"></div>
+  <div class="L" id="s2">
+    <div class="abs c" id="b1" style="top:430px;font-size:84px;font-weight:800;color:#fff;line-height:1.12;white-space:normal;padding:0 90px">Your bank card probably has a Christmas offer.</div>
+    <div id="fan"></div>
+    <div class="abs c" id="b2" style="top:1330px"><span style="display:inline-block;background:#A7F3D0;color:#0B3D2E;font-size:54px;font-weight:800;padding:20px 48px;border-radius:999px">Here are 3 ↓</span></div>
+  </div>
+  <!-- S3 tags -->
+  <div class="L" id="s3" style="background:#F4FBF7">
+    <div class="abs c" id="s3t" style="top:300px;font-size:44px;font-weight:800;letter-spacing:4px;color:#0A7F55">VALID UNTIL 31 DEC</div>
+    <div id="tags"></div>
+    <div class="abs c" id="tc" style="top:1800px;font-size:30px;font-weight:700;color:#5C7F71">T&amp;Cs apply · confirm with your bank or the shop</div>
+  </div>
+  <!-- S4 phone -->
+  <div class="L" id="s4" style="background:#F4FBF7">
+    <div class="abs c" id="p1" style="top:230px;font-size:80px;font-weight:800;color:#0B3D2E;letter-spacing:-2px">Find yours in seconds.</div>
+    <div class="phone" id="ph"><div class="screen" id="scr">
+      <div class="abs" style="left:34px;top:60px;font-size:44px;font-weight:800;color:#0B3D2E">My cards</div>
+      <div class="abs" style="left:34px;top:122px;font-size:26px;font-weight:600;color:#5C7F71">Tap the cards you have</div>
+      <div class="abs" id="chips" style="left:34px;right:20px;top:180px;white-space:normal"></div>
+      <div id="rows"></div>
+    </div></div>
+    <div id="finger" style="position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(11,61,46,.22);border:6px solid rgba(255,255,255,.9)"></div>
+    <div class="abs c" id="p2" style="top:1680px;font-size:42px;font-weight:700;color:#2E5E4E">No sign-up. No card numbers.</div>
+  </div>
+  <!-- S5 end -->
+  <div id="flood2" style="position:absolute;left:0;right:0;top:0;background:#0B3D2E"></div>
+  <div class="L" id="s5">
+    <div id="conf"></div>
+    <div class="abs c" id="lg" style="top:360px"></div>
+    <div class="abs c" id="e0" style="top:560px;font-size:46px;font-weight:800;color:#E8C65A;letter-spacing:2px">Merry Christmas &amp; Happy New Year</div>
+    <div class="abs c" id="e1" style="top:690px;font-size:92px;font-weight:800;color:#fff;line-height:1.1;white-space:normal;padding:0 70px">Before you pay, why not check?</div>
+    <div class="abs c" id="e2" style="top:1000px"><span style="display:inline-block;background:#fff;color:#0A7F55;font-weight:800;font-size:84px;padding:24px 60px;border-radius:32px">whynot.lk</span></div>
+    <div class="abs c" id="e3" style="top:1210px;font-size:40px;font-weight:700;color:#D1FAE5;line-height:1.4">Every bank card offer and shop deal<br>in Sri Lanka, in one place.</div>
+  </div>
+</div>
+<div id="ui"></div>
+<script>
+const DUR = 19.5;
+window.VIDEO = {w:1080, h:1920, duration: DUR};
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; const wd = w*Math.sqrt(1-z*z); return 1 - Math.exp(-z*w*t)*(Math.cos(wd*t) + (z*w/wd)*Math.sin(wd*t)); }
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,k)=>a+(b-a)*k, seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease = x => (x = clamp(x), x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2);
+const $ = id => document.getElementById(id);
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const LOGO = (s, bg, fg) => `<svg viewBox="0 0 640 640" width="${s}" height="${s}"><rect width="640" height="640" rx="120" fill="${bg}"/><rect x="152" y="152" width="90" height="90" rx="20" fill="${fg}"/><rect x="398" y="398" width="90" height="90" rx="20" fill="${fg}"/><rect x="195" y="277" width="250" height="86" rx="22" fill="${fg}" transform="rotate(-45 320 320)"/></svg>`;
+
+// snow (deterministic)
+const FL = Array.from({length: 46}, () => ({x: rnd()*1080, y: rnd()*1920, r: 6 + rnd()*12, v: 60 + rnd()*90, d: rnd()*6.28, c: rnd() < .25 ? '#E8C65A' : '#CDEBDC'}));
+$('snow').innerHTML = FL.map((f,i)=>`<div class="flake" id="f${i}" style="width:${f.r}px;height:${f.r}px;background:${f.c}"></div>`).join('');
+// receipt
+const ITEMS = [['Christmas cake',4500],['Gifts',22000],['Dinner out',12000],['New Year party',9800]];
+$('rlines').innerHTML = ITEMS.map((l,i)=>`<div class="ri" id="ri${i}"><span>${l[0]}</span><span>Rs ${l[1].toLocaleString('en-US')}</span></div>`).join('');
+const TOTAL = ITEMS.reduce((a,l)=>a+l[1],0);
+// card fan
+const BC = [['HNB','#25B1E6'],["People's",'#8E2043'],['Sampath','#E8641B'],['ComBank','#1F5AA6'],['Pan Asia','#0E6E8C'],['DFCC','#C62839'],['NTB','#0196D5']];
+$('fan').innerHTML = BC.map((b,i)=>`<div id="fc${i}" style="position:absolute;left:370px;top:860px;width:340px;height:214px;border-radius:24px;background:${b[1]};transform-origin:50% 170%;box-shadow:0 16px 34px rgba(0,0,0,.25);overflow:hidden">
+  <div style="position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)"></div>
+  <div style="position:absolute;left:26px;top:86px;width:54px;height:40px;border-radius:8px;background:#F3D98B"></div>
+  <div style="position:absolute;left:26px;bottom:22px;font-size:34px;font-weight:800;color:#fff">${b[0]}</div></div>`).join('');
+// tags (real offers, checked on whynot.lk 19 Dec 2026)
+const TAGS = [
+  {kick:'CHRISTMAS DINNER', shop:'Keells', deal:'25% off', what:'Fresh vegetables, fruit, meat & seafood. Min Rs 5,000, max Rs 1,250 off.', pay:"People's Bank Credit", when:'Mon & Wed', col:'#8E2043'},
+  {kick:'THE BIG GIFT', shop:'Singer', deal:'Rs 25,000 off', what:'HP 15 series i5 laptops, ordered online.', pay:'Any card or cash', when:'Online', col:'#0A7F55'},
+  {kick:'NEW TV FOR NEW YEAR', shop:'Teleseen', deal:'Up to 60% off', what:'Island-wide, with Pan Asia Bank credit or debit cards.', pay:'Pan Asia Credit & Debit', when:'Island-wide', col:'#0E6E8C'}];
+$('tags').innerHTML = TAGS.map((g,i)=>`<div class="tag" id="tg${i}"><div class="hole"></div>
+  <div class="kick">${g.kick}</div><div class="shop">${g.shop}</div>
+  <div class="deal" style="font-size:${g.deal.length>9?104:150}px">${g.deal}</div><div class="what">${g.what}</div>
+  <div class="pay" style="background:${g.col}"><span style="font-size:${g.pay.length>20?36:44}px">${g.pay}</span><small>${g.when}</small></div></div>`).join('');
+// phone UI
+const CH = ['HNB',"People's",'Sampath','ComBank','Pan Asia','DFCC','Seylan','NTB'];
+$('chips').innerHTML = CH.map((c,i)=>`<span class="chip" id="ch${i}">${c}</span>`).join('');
+const ROWS = [['Keells','25% off · Mon & Wed',1],['Singer','Rs 25,000 off · online',1],['Teleseen','Up to 60% off · Pan Asia',0],['Cargills Online','Christmas deals',0]];
+$('rows').innerHTML = ROWS.map((r,i)=>`<div class="row" id="rw${i}" style="top:${470+i*170}px"><b>${r[0]}</b><span>${r[1]}</span>${r[2]?`<div class="yc" id="yc${i}">Your card</div>`:''}</div>`).join('');
+$('lg').innerHTML = `<div style="display:inline-flex;align-items:center;gap:26px">${LOGO(120,'#fff','#0A7F55')}<span style="font-size:80px;font-weight:800;color:#fff">WhyNot.lk</span></div>`;
+const CF = Array.from({length: 40}, () => ({x: rnd()*1080, y0: -50 - rnd()*900, v: 300 + rnd()*400, s: 14 + rnd()*16, r: rnd()*360, w: (rnd()-.5)*400, c: ['#E8C65A','#A7F3D0','#E5484D','#fff','#25B1E6'][Math.floor(rnd()*5)]}));
+$('conf').innerHTML = CF.map((c,i)=>`<div id="cf${i}" style="position:absolute;width:${c.s}px;height:${c.s*0.55}px;background:${c.c};border-radius:3px"></div>`).join('');
+
+// timeline
+const T2 = 2.7, T3 = 4.6, TAGD = 2.3, T4 = T3 + 3*TAGD, T5 = T4 + 3.6;
+window.TIMES = {T2, T3, TAGD, T4, T5, DUR};
+window.seek = function(t) {
+  t = clamp(t, 0, DUR - 1e-4);
+  // snow: visible in cream scenes
+  const snowOn = t < T2 + 0.3 || (t > T3 - 0.2 && t < T5 + 0.3);
+  $('snow').style.display = snowOn ? '' : 'none';
+  if (snowOn) FL.forEach((f,i)=>{ const y = (f.y + t*f.v) % 1960 - 40, x = f.x + Math.sin(t*1.2 + f.d)*26; const e=$('f'+i); e.style.transform=`translate(${x}px,${y}px)`; e.style.opacity=.75; });
+  // S1
+  const s1 = t < T2 + 0.4; $('s1').style.display = s1 ? '' : 'none';
+  if (s1) {
+    const k = spring(t-0.0,16,.7), a = spring(t-0.1,16,.8), b = spring(t-0.45,18,.6);
+    $('k1').style.transform=`translateY(${(1-k)*-80}px)`; $('k1').style.opacity=clamp(k*2);
+    $('w1').style.transform=`translateY(${(1-a)*60}px)`; $('w1').style.opacity=clamp(a*2);
+    $('w2').style.transform=`scale(${lerp(1.25,1,b)})`; $('w2').style.opacity=clamp(b*2);
+    const r = spring(t-0.6,14,.78); $('rc').style.transform=`translateY(${(1-r)*700}px) rotate(${lerp(5,-1.5,r)}deg)`;
+    ITEMS.forEach((l,i)=>{ const p = spring(t-(0.85+i*0.2),20,.7); $('ri'+i).style.opacity=clamp(p*2); $('ri'+i).style.transform=`translateX(${(1-p)*80}px)`; });
+    const tot = TOTAL * ease(seg(t, 0.85, 1.75)); $('rtot').textContent = 'Rs ' + (Math.round(tot/100)*100).toLocaleString('en-US');
+    const st = spring(t-1.9,24,.55), sh = t>1.9 && t<2.2 ? Math.sin(t*95)*9*(1-seg(t,1.9,2.2)) : 0;
+    $('stamp').style.opacity = t<1.9?0:clamp(st*3);
+    $('stamp').style.transform=`translate(-50%,0) translate(${sh}px,0) rotate(-9deg) scale(${lerp(3,1,st)})`;
+  }
+  // flood -> S2
+  const f1 = ease(seg(t, T2-0.05, T2+0.3)); $('flood').style.height = (t < T3 ? f1*1920 : 0) + 'px';
+  const s2 = t >= T2 && t < T3 + 0.05; $('s2').style.display = s2 ? '' : 'none';
+  if (s2) {
+    const a = spring(t-(T2+0.15),16,.8), c = spring(t-(T2+1.2),20,.55);
+    $('b1').style.transform=`translateY(${(1-a)*60}px)`; $('b1').style.opacity=clamp(a*1.5);
+    BC.forEach((b,i)=>{ const p = spring(t-(T2+0.45+i*0.06),15,.65); const ang = (i-3)*11*p; $('fc'+i).style.transform=`translateY(${(1-p)*500}px) rotate(${ang}deg)`; });
+    $('b2').style.transform=`translateY(${(1-c)*-100}px)`; $('b2').style.opacity=clamp(c*2);
+  }
+  // S3 tags (circle wipe in)
+  const s3 = t >= T3 - 0.35 && t < T4 + 0.35; $('s3').style.display = s3 ? '' : 'none';
+  if (s3) {
+    const w = ease(seg(t, T3-0.35, T3+0.05)); $('s3').style.clipPath = t < T3+0.05 ? `circle(${w*1500}px at 540px 1360px)` : 'none';
+    $('s3t').style.opacity = clamp(spring(t-T3,16,.8)*2);
+    TAGS.forEach((g,i)=>{ const t0 = T3 + i*TAGD, inn = spring(t-t0, 15, .62), out = ease(seg(t, t0+TAGD-0.18, t0+TAGD)); const el=$('tg'+i);
+      const vis = t >= t0 && (t < t0+TAGD || i===2); el.style.display = vis?'':'none';
+      if (vis) { const last = i===2; const sw = Math.sin((t-t0)*4)*2*(1-seg(t,t0,t0+1.2));
+        el.style.transform = `translateY(${(1-inn)*-1200}px) rotate(${sw + (last?0:out*-12)}deg) translateX(${last?0:out*-1300}px)`; } });
+    $('tc').style.opacity = t >= T3 ? 1 : 0;
+  }
+  // S4 phone
+  const s4 = t >= T4 && t < T5 + 0.3; $('s4').style.display = s4 ? '' : 'none';
+  if (s4) {
+    const a = spring(t-T4,16,.8), ph = spring(t-(T4+0.1),14,.75);
+    $('p1').style.transform=`translateY(${(1-a)*60}px)`; $('p1').style.opacity=clamp(a*1.5);
+    $('ph').style.transform=`translateY(${(1-ph)*900}px)`;
+    // finger taps People's (chip 1) at T4+0.9 and Sampath... we tap HNB? keep People's
+    const tapAt = T4 + 1.0, fx = lerp(760, 230+22+34+150, ease(seg(t,T4+0.4,tapAt))), fy = lerp(1500, 430+22+180+40, ease(seg(t,T4+0.4,tapAt)));
+    const press = t>tapAt && t<tapAt+0.18 ? .8 : 1;
+    $('finger').style.transform = `translate(${fx-45}px,${fy-45}px) scale(${press})`; $('finger').style.opacity = t > T4+0.4 && t < T4+2.4 ? 1 : 0;
+    const on = t >= tapAt; const chip=$('ch1'); chip.style.background = on?'#0A7F55':'#fff'; chip.style.color = on?'#fff':'#0B3D2E'; chip.style.borderColor = on?'#0A7F55':'#CDEBDC';
+    ROWS.forEach((r,i)=>{ const p = spring(t-(T4+0.5+i*0.08),16,.8); const e=$('rw'+i); e.style.opacity=clamp(p*2); e.style.transform=`translateY(${(1-p)*40}px)`;
+      if (r[2]) { const y = spring(t-(tapAt+0.15+i*0.12),22,.5); $('yc'+i).style.transform=`scale(${y})`; e.style.borderColor = y>.5?'#0A7F55':'#E3EFE8'; } });
+    $('p2').style.opacity = clamp(spring(t-(T4+1.6),14,.9));
+  }
+  // S5 end
+  const f2 = ease(seg(t, T5-0.05, T5+0.35)); $('flood2').style.height = f2*1920 + 'px';
+  const s5 = t >= T5 + 0.1; $('s5').style.display = s5 ? '' : 'none';
+  if (s5) {
+    const a = spring(t-(T5+0.15),16,.6), e0 = spring(t-(T5+0.4),16,.8), b = spring(t-(T5+0.6),16,.8), c = spring(t-(T5+1.0),20,.55), d = spring(t-(T5+1.4),14,.9);
+    $('lg').style.transform=`scale(${lerp(.4,1,a)})`; $('lg').style.opacity=clamp(a*2);
+    $('e0').style.opacity=clamp(e0*1.5); $('e0').style.transform=`translateY(${(1-e0)*30}px)`;
+    $('e1').style.transform=`translateY(${(1-b)*60}px)`; $('e1').style.opacity=clamp(b*1.5);
+    $('e2').style.transform=`scale(${lerp(1.8,1,c)})`; $('e2').style.opacity=clamp(c*2);
+    $('e3').style.opacity=clamp(d);
+    const ct = t - (T5+0.2); CF.forEach((c,i)=>{ const e=$('cf'+i); const y = c.y0 + ct*c.v; e.style.transform=`translate(${c.x + Math.sin(ct*2+i)*30 + c.w*ct*0.1}px,${y}px) rotate(${c.r + ct*240}deg)`; e.style.opacity = ct>0 ? .9*(1-seg(ct,1.4,2.2)) : 0; });
+  }
+};
+if (!location.search.includes('render')) {
+  const st = $('stage'), sc = () => { const k = Math.min(innerWidth/1080, (innerHeight-40)/1920); st.style.transform = `scale(${k})`; };
+  addEventListener('resize', sc); sc();
+  let t0 = performance.now(); (function loop(){ const t = ((performance.now()-t0)/1000) % DUR; seek(t); $('ui').textContent = t.toFixed(2); requestAnimationFrame(loop); })();
+} else seek(0);
+</script>
+</body></html>
