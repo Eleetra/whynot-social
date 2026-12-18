@@ -8,7 +8,7 @@ import numpy as np
 SR = 44100; here = pathlib.Path(__file__).parent
 video, out = sys.argv[1], sys.argv[2]
 LEAD = float(sys.argv[sys.argv.index('--lead') + 1]) if '--lead' in sys.argv else 0.0
-B = 0.5; TC = 4.0; ITEM = 3.0; TD = 19.0; TE = 21.0; DUR = 25.0
+B = 0.5; TC = 4.0; ITEM = 3.5; TD = 18.0; TE = 20.0; DUR = 24.0
 N = int((DUR + 1) * SR)
 mix = np.zeros((N, 2)); rng = np.random.default_rng(5)
 
@@ -70,7 +70,7 @@ for k, m in enumerate([76, 76, 76]): add(2.0 + k*B, glock(m + 12), .07, -.2)
 for j in range(8): add(2.0 + j*B/4, bells(), .05, pan=.35)
 for k, f in enumerate([220, 185, 150, 120]): add(3.0 + k*.25, tom(f), .32)
 add(3.5, kick(), .3); add(3.75, kick(), .3)
-# -- the drop (4-20 s): Jingle Bells chorus, four-on-the-floor
+# -- the drop (4-20 s, the list and 'One site'): Jingle Bells chorus, four-on-the-floor
 MEL = [(76,0,1),(76,1,1),(76,2,2),(76,4,1),(76,5,1),(76,6,2),(76,8,1),(79,9,1),(72,10,1.5),(74,11.5,.5),(76,12,4),
        (77,16,1),(77,17,1),(77,18,1.5),(77,19.5,.5),(77,20,1),(76,21,1),(76,22,1),(76,23,.5),(76,23.5,.5),
        (79,24,1),(79,25,1),(77,26,1),(74,27,1),(72,28,4)]
@@ -89,11 +89,7 @@ for bar, ch in enumerate(CH):
     for o in (0, 1.5, 3):                                   # chord rhythm: 1, 2-and, 4
         add(t0 + o*B, stab(ch, .22), .035)
     add(t0, pad(ch, 4*B), .022)
-# -- breakdown (20-21 s)
-add(20.0, pad(C, 1.2), .035)
-for j in range(8): add(20.0 + j*B/4, bells(), .04, pan=.35)
-add(20.5, kick(), .3); add(20.75, kick(), .3)
-# -- end card (21-25 s): "...and a happy new year"
+# -- end card (20-24 s): "...and a happy new year"
 for m, s, d in [(67,0,.25),(67,.25,.25),(69,.5,.5),(74,1.0,.5),(71,1.5,.5),(72,2.0,2.0)]:
     add(TE + s, lead(m + 12, d*.95), .12, -.1); add(TE + s, glock(m + 24), .05, .2)
 for s, ch in [(0, C), (.5, F), (1.5, G), (2.0, C)]:
@@ -105,7 +101,7 @@ for j in range(16): add(TE + j*B/4, bells(), .04, pan=.35)
 # -- effects (CC0): thud on the two slams, a ting on every tick, a bell on "happy new year"
 S = {k: load(v) for k, v in {"impact": "fs524817", "bell": "fs-571513-soft-notifications-bell-ding-d", "tick": "fs528561"}.items()}
 add(2.5, S["impact"], .55); add(TD + .5, S["impact"], .55)
-for i in range(5): add(TC + i*ITEM + 2.0, S["tick"], .5)
+for i in range(4): add(TC + i*ITEM + 2.0, S["tick"], .5)
 add(TE + 2.0, S["bell"], .4)
 
 end = int(DUR*SR); m = mix[:end]; fade = int(.8*SR); m[-fade:] *= np.linspace(1, 0, fade)[:, None]
