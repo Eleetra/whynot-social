@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/*__FONTS__*/
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#C8102E;font-family:PJ,sans-serif;-webkit-font-smoothing:antialiased}
+.sc{position:absolute;inset:0;overflow:hidden}
+.c{position:absolute;left:0;right:0;text-align:center}
+.pill{display:inline-block;padding:16px 34px;border-radius:999px;font-weight:800;letter-spacing:4px}
+.flake{position:absolute;left:0;top:0;border-radius:50%}
+.item .num{position:absolute;right:-30px;top:420px;font-size:560px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:6px rgba(255,255,255,.16);letter-spacing:-20px}
+.item .top{position:absolute;left:90px;top:250px;font-size:34px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.8)}
+.item .row{position:absolute;left:90px;top:350px;display:flex;align-items:center;gap:34px}
+.item .box{width:112px;height:112px;border-radius:26px;border:9px solid #fff;position:relative;flex:none}
+.item .box .fill{position:absolute;inset:-9px;border-radius:26px;background:#FFD166}
+.item .box svg{position:absolute;inset:4px}
+.item .cat{font-size:104px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1}
+.item .ico{position:absolute;right:90px;top:300px;width:112px;height:112px}
+.item .shop{position:absolute;left:90px;right:90px;top:560px;font-weight:800;color:#fff;line-height:1.02;letter-spacing:-2px}
+.item .pre{position:absolute;left:96px;top:760px;font-size:46px;font-weight:800;letter-spacing:5px;color:#FFD166}
+.item .deal{position:absolute;left:84px;top:740px;font-weight:800;color:#FFD166;line-height:1;letter-spacing:-6px;transform-origin:0 60%;white-space:nowrap}
+.item .deal small{font-size:.42em;letter-spacing:0;margin-left:14px}
+.item .note{position:absolute;left:90px;right:120px;top:1110px;font-size:46px;font-weight:700;color:#fff;line-height:1.3}
+.item .bank{position:absolute;left:90px;top:1290px;display:flex;align-items:center;gap:22px;background:#fff;border-radius:28px;padding:24px 36px 24px 26px;font-size:52px;font-weight:800;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.item .bank i{width:30px;height:62px;border-radius:9px;flex:none}
+.item .when{position:absolute;left:90px;top:1445px;display:flex;align-items:center;gap:16px;font-size:44px;font-weight:700;color:#fff;border:4px solid rgba(255,255,255,.55);border-radius:999px;padding:14px 32px}
+.item .tc{position:absolute;left:0;right:0;top:1590px;text-align:center;font-size:30px;font-weight:600;color:rgba(255,255,255,.7)}
+</style></head>
+<body>
+<!-- A: rapid list flashes -->
+<div class="sc" id="A">
+  <div id="Abg" class="sc"></div>
+  <div class="c" style="top:420px"><span class="pill" id="Apill" style="background:#fff;color:#C8102E;font-size:40px">YOUR CHRISTMAS LIST</span></div>
+  <div class="c" id="Aico" style="top:660px;height:260px"></div>
+  <div class="c" id="Aword" style="top:980px;font-size:190px;font-weight:800;letter-spacing:-6px;line-height:1"></div>
+  <div class="c" id="Aq" style="top:1230px;font-size:56px;font-weight:700">Full price?</div>
+</div>
+<!-- B: the promise -->
+<div class="sc" id="B" style="background:#FFF6E9">
+  <div class="c" id="B1" style="top:560px;font-size:88px;font-weight:800;color:#0B3D2E">Your bank card</div>
+  <div class="c" id="B2" style="top:690px;font-size:200px;font-weight:800;color:#C8102E;letter-spacing:-7px;line-height:1">pays less</div>
+  <div class="c" id="B3" style="top:930px;font-size:88px;font-weight:800;color:#0B3D2E">for all of it.</div>
+  <div class="c" id="B4" style="top:1140px"><span class="pill" style="background:#0A7F55;color:#fff;font-size:52px;letter-spacing:1px">Here are 5 ↓</span></div>
+</div>
+<div id="items"></div>
+<!-- D -->
+<div class="sc" id="D" style="background:#C8102E">
+  <div class="c" id="D1" style="top:620px;font-size:84px;font-weight:800;color:#fff">Every Christmas offer.</div>
+  <div class="c" id="D2" style="top:760px;font-size:210px;font-weight:800;color:#FFD166;letter-spacing:-7px;line-height:1">One site.</div>
+  <div class="c" id="D3" style="top:1020px;font-size:56px;font-weight:700;color:#fff">Free. No sign-up. No card numbers.</div>
+</div>
+<!-- E -->
+<div class="sc" id="E" style="background:#0B3D2E">
+  <div class="c" id="E0" style="top:430px"></div>
+  <div class="c" id="E1" style="top:700px;font-size:120px;font-weight:800;color:#FFD166;letter-spacing:-3px">Merry Christmas</div>
+  <div class="c" id="E2" style="top:850px;font-size:84px;font-weight:800;color:#fff">& Happy New Year</div>
+  <div class="c" id="E3" style="top:1080px;font-size:62px;font-weight:800;color:#A7F3D0">Before you pay, why not check?</div>
+  <div class="c" id="E4" style="top:1210px"><span class="pill" style="background:#fff;color:#0A7F55;font-size:78px;letter-spacing:0;padding:20px 60px">whynot.lk</span></div>
+  <div class="c" id="E5" style="top:1420px;font-size:40px;font-weight:600;color:rgba(255,255,255,.8);line-height:1.4">Every bank card offer and shop deal<br>in Sri Lanka, in one place.</div>
+  <div id="conf" class="sc"></div>
+</div>
+<div id="snow" class="sc" style="pointer-events:none"></div>
+<script>
+const DUR = 25, BEAT = 0.5;
+window.VIDEO = {w:1080, h:1920, duration: DUR};
+function spring(t, w = 16, z = 0.55) { if (t <= 0) return 0; const wd = w*Math.sqrt(1-z*z); return 1 - Math.exp(-z*w*t)*(Math.cos(wd*t) + (z*w/wd)*Math.sin(wd*t)); }
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,k)=>a+(b-a)*k, seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease = x => (x = clamp(x), 1 - Math.pow(1-x, 3));
+const $ = id => document.getElementById(id);
+const pulse = t => { const p = t - Math.floor(t/BEAT)*BEAT; return Math.exp(-p/0.09); };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const LOGO = (s, bg, fg) => `<svg viewBox="0 0 640 640" width="${s}" height="${s}"><rect width="640" height="640" rx="120" fill="${bg}"/><rect x="152" y="152" width="90" height="90" rx="20" fill="${fg}"/><rect x="398" y="398" width="90" height="90" rx="20" fill="${fg}"/><rect x="195" y="277" width="250" height="86" rx="22" fill="${fg}" transform="rotate(-45 320 320)"/></svg>`;
+const ICON = {
+  gift: c => `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="38" width="72" height="18" rx="4"/><path d="M20 56v30h60V56M50 38v48M50 38c-6-14-26-18-26-6 0 8 18 6 26 6M50 38c6-14 26-18 26-6 0 8-18 6-26 6"/></svg>`,
+  shirt: c => `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M36 14c3 8 25 8 28 0l24 12-8 20-10-4v44H30V42l-10 4-8-20z"/></svg>`,
+  dinner: c => `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"><circle cx="50" cy="52" r="24"/><circle cx="50" cy="52" r="13"/><path d="M12 18v20c0 5 8 5 8 0V18M16 38v48M88 18c-9 6-10 24-2 28v40"/></svg>`,
+  pizza: c => `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M14 22c24-12 48-12 72 0L50 90z"/><path d="M20 34c20-8 40-8 60 0"/><circle cx="42" cy="48" r="5"/><circle cx="58" cy="62" r="5"/><circle cx="52" cy="40" r="3"/></svg>`,
+  cart: c => `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 18h14l10 46h46l8-32H26"/><circle cx="38" cy="80" r="6"/><circle cx="72" cy="80" r="6"/></svg>`};
+
+// A: flashes
+const FLASH = [['GIFTS','gift','#C8102E','#fff'],['CLOTHES','shirt','#0A7F55','#fff'],['DINNER','dinner','#FFD166','#0B3D2E'],['GROCERIES','cart','#0B3D2E','#fff']];
+// Items: real offers checked on whynot.lk, 19 Dec 2026
+const IT = [
+  {cat:'GIFTS', ico:'gift', bg:'#C8102E', shop:'MINISO', pre:'UP TO', deal:'50%', unit:'OFF', note:'+ an extra 5% off on 23 & 24 Dec', bank:'Pan Asia cards', bc:'#0E6E8C', when:'Till 24 Dec · in store & online'},
+  {cat:'CLOTHES', ico:'shirt', bg:'#0A7F55', shop:'House of Fashions', pre:'', deal:'25%', unit:'OFF', note:'Island-wide, for Christmas Eve', bank:'Union Bank Credit', bc:'#E03C31', when:'Thu 24 Dec only'},
+  {cat:'DINNER', ico:'dinner', bg:'#0B3D2E', shop:'Greatwall Restaurants', pre:'', deal:'30%', unit:'OFF', note:'Dine-in, on bills up to Rs 50,000', bank:"People's Bank Credit", bc:'#8E2043', when:'Till 31 Dec'},
+  {cat:'PARTY FOOD', ico:'pizza', bg:'#C8102E', shop:'Pizza Hut', pre:'CHRISTMAS BUNDLE', deal:'Rs 4,390', unit:'', note:'Save up to Rs 1,940 · dine-in', bank:'Any card or cash', bc:'#0A7F55', when:'Till 31 Dec'},
+  {cat:'GROCERIES', ico:'cart', bg:'#0A7F55', shop:'Keells', pre:'', deal:'25%', unit:'OFF', note:'Fresh items. Min bill Rs 5,000, max Rs 1,250 off', bank:'HNB Credit', bc:'#1E9ACF', when:'Tuesdays · till 29 Dec'}];
+const CAL = `<svg viewBox="0 0 100 100" width="44" height="44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><rect x="12" y="20" width="76" height="68" rx="10"/><path d="M12 42h76M32 10v18M68 10v18"/></svg>`;
+const TICK = `<svg viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="#0B3D2E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path class="tk" d="M22 52l18 18 40-42" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`;
+$('items').innerHTML = IT.map((g,i)=>{
+  const shopSize = Math.min(170, Math.floor(900/(g.shop.length*0.6)));
+  const dealSize = g.deal.length <= 3 ? 270 : 200;
+  return `<div class="sc item" id="it${i}" style="background:${g.bg}">
+  <div class="num">0${i+1}</div>
+  <div class="top" id="tp${i}">${i+1} / 5 · CHRISTMAS LIST</div>
+  <div class="row" id="rw${i}"><div class="box"><div class="fill" id="bf${i}"></div>${TICK}</div><div class="cat" style="font-size:${g.cat.length>8?92:104}px">${g.cat}</div></div>
+  <div class="shop" id="sh${i}" style="font-size:${shopSize}px">${g.shop}</div>
+  <div class="pre" id="pr${i}">${g.pre}</div>
+  <div class="deal" id="dl${i}" style="font-size:${dealSize}px;top:${g.pre?820:790}px">${g.deal}${g.unit?`<small>${g.unit}</small>`:''}</div>
+  <div class="note" id="nt${i}">${g.note}</div>
+  <div class="bank" id="bk${i}" style="color:${g.bc}"><i style="background:${g.bc}"></i>${g.bank}</div>
+  <div class="when" id="wh${i}">${CAL}${g.when}</div>
+  <div class="tc">T&Cs apply · check with your bank or the shop</div></div>`}).join('');
+$('E0').innerHTML = `<div style="display:inline-flex;align-items:center;gap:26px">${LOGO(130,'#fff','#0A7F55')}<span style="font-size:88px;font-weight:800;color:#fff">WhyNot.lk</span></div>`;
+// snow + confetti
+const FL = Array.from({length: 40}, () => ({x: rnd()*1080, y: rnd()*1920, r: 7 + rnd()*12, v: 70 + rnd()*90, d: rnd()*6.28}));
+$('snow').innerHTML = FL.map((f,i)=>`<div class="flake" id="f${i}" style="width:${f.r}px;height:${f.r}px;background:#fff"></div>`).join('');
+const CF = Array.from({length: 46}, () => ({x: rnd()*1080, y0: -60 - rnd()*700, v: 380 + rnd()*420, s: 16 + rnd()*16, r: rnd()*360, w: (rnd()-.5)*420, c: ['#FFD166','#A7F3D0','#E5484D','#fff'][Math.floor(rnd()*4)]}));
+$('conf').innerHTML = CF.map((c,i)=>`<div id="cf${i}" style="position:absolute;width:${c.s}px;height:${c.s*0.55}px;background:${c.c};border-radius:3px"></div>`).join('');
+
+const TB = 2.0, TC = 4.0, ITEM = 3.0, TD = TC + IT.length*ITEM, TE = TD + 2.0;
+window.TIMES = {TB, TC, ITEM, TD, TE, DUR};
+const show = (id, on) => { $(id).style.display = on ? '' : 'none'; };
+const pop = (el, t, a, from = 1.5, dy = 0) => { const k = spring(t - a); el.style.opacity = clamp((t - a)/0.08); el.style.transform = `translateY(${(1-k)*dy}px) scale(${lerp(from, 1, k)})`; };
+const slideUp = (el, t, a, d = 60) => { const k = ease(seg(t, a, a + .3)); el.style.opacity = k; el.style.transform = `translateY(${(1-k)*d}px)`; };
+
+window.seek = function(t) {
+  t = clamp(t, 0, DUR - 1e-4);
+  // A
+  show('A', t < TB);
+  if (t < TB) {
+    const i = Math.min(3, Math.floor(t / BEAT)), f = FLASH[i], u = t - i*BEAT;
+    $('Abg').style.background = f[2];
+    $('Apill').style.background = f[3]; $('Apill').style.color = f[2];
+    $('Aico').innerHTML = `<div style="width:260px;height:260px;margin:0 auto">${ICON[f[1]](f[3])}</div>`;
+    $('Aword').textContent = f[0]; $('Aword').style.color = f[3]; $('Aq').style.color = f[3];
+    const k = spring(u, 22, .5);
+    $('Aword').style.transform = `scale(${lerp(1.45, 1, k)}) rotate(${lerp(i%2?4:-4, 0, k)}deg)`;
+    $('Aico').style.transform = `translateY(${(1-k)*-60}px) scale(${lerp(.6,1,k)})`;
+    $('Aq').style.opacity = i === 3 ? clamp((u - .1)/.1) : 0;
+    $('Apill').style.transform = `scale(${1 + .05*pulse(t)})`;
+  }
+  // B
+  show('B', t >= TB && t < TC);
+  if (t >= TB && t < TC) {
+    slideUp($('B1'), t, TB); pop($('B2'), t, TB + .5, 1.8);
+    $('B2').style.transform += ` rotate(-3deg)`;
+    slideUp($('B3'), t, TB + .75); pop($('B4'), t, TB + 1.25, .5);
+  }
+  // items (iris reveal from the checkbox of the one before)
+  IT.forEach((g, i) => {
+    const a = TC + i*ITEM, el = $('it'+i);
+    const visible = t >= a && t < a + ITEM + .45 && t < TD + .45;
+    el.style.display = visible ? '' : 'none';
+    if (!visible) return;
+    const r = ease(seg(t, a, a + .42)) * 2300;
+    el.style.clipPath = i === 0 ? `circle(${r}px at 540px 1190px)` : `circle(${r}px at 146px 356px)`;
+    el.style.zIndex = 10 + i;
+    const u = t - a;
+    slideUp($('tp'+i), t, a + .1, 30); slideUp($('rw'+i), t, a + .12, 40);
+    slideUp($('sh'+i), t, a + .22, 70);
+    slideUp($('pr'+i), t, a + .45, 30);
+    pop($('dl'+i), t, a + .5, 1.7);
+    if (u > .7) $('dl'+i).style.transform = `scale(${1 + .035*pulse(t)})`;
+    slideUp($('nt'+i), t, a + .8, 40);
+    pop($('bk'+i), t, a + 1.0, .6); slideUp($('wh'+i), t, a + 1.2, 40);
+    // tick on beat 5
+    const tk = seg(t, a + 2.0, a + 2.25);
+    $('bf'+i).style.transform = `scale(${spring(t - a - 2.0, 20, .5)})`;
+    el.querySelector('.tk').style.strokeDashoffset = 1 - ease(tk);
+    $('rw'+i).querySelector('.box').style.borderColor = tk > 0 ? '#FFD166' : '#fff';
+  });
+  // D
+  show('D', t >= TD && t < TE + .45);
+  if (t >= TD && t < TE + .45) {
+    $('D').style.zIndex = 30; $('D').style.clipPath = `circle(${ease(seg(t, TD, TD + .42))*2300}px at 146px 356px)`;
+    slideUp($('D1'), t, TD + .1); pop($('D2'), t, TD + .5, 1.8); slideUp($('D3'), t, TD + 1.0);
+    if (t > TD + .8) $('D2').style.transform = `scale(${1 + .035*pulse(t)})`;
+  }
+  // E
+  show('E', t >= TE);
+  if (t >= TE) {
+    $('E').style.zIndex = 31; $('E').style.clipPath = `circle(${ease(seg(t, TE, TE + .42))*2300}px at 540px 1100px)`;
+    pop($('E0'), t, TE + .15, .5); pop($('E1'), t, TE + .5, 1.4); slideUp($('E2'), t, TE + 1.0);
+    slideUp($('E3'), t, TE + 1.5); pop($('E4'), t, TE + 2.0, .6); slideUp($('E5'), t, TE + 2.3);
+    CF.forEach((c,i)=>{ const s = t - TE - .5, e = $('cf'+i); if (s < 0) { e.style.opacity = 0; return; }
+      e.style.opacity = clamp(1 - (s - 1.6)/.6); e.style.transform = `translate(${c.x + Math.sin(s*3 + i)*30 + c.w*s*.2}px,${c.y0 + c.v*s}px) rotate(${c.r + s*300}deg)`; });
+  }
+  // snow everywhere except the bright flashes
+  const snowOn = t >= TB;
+  $('snow').style.display = snowOn ? '' : 'none'; $('snow').style.zIndex = 40;
+  if (snowOn) FL.forEach((f,i)=>{ const y = (f.y + t*f.v) % 1960 - 40, x = f.x + Math.sin(t*1.2 + f.d)*26; const e=$('f'+i); e.style.transform=`translate(${x}px,${y}px)`; e.style.opacity = (t < TC ? .0 : .45); });
+};
+if (!location.search.includes('render')) { let t0 = performance.now(); (function loop(){ seek(((performance.now()-t0)/1000) % DUR); requestAnimationFrame(loop); })(); } else seek(0);
+</script>
+</body></html>
